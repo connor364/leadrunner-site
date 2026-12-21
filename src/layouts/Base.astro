@@ -83,23 +83,10 @@ const year = 2026;
       <h2 class="book__title" id="book-title">Book a free call</h2>
       <p class="book__sub">Leave your name and number. Connor or Jared will text you to find a time that works.</p>
       <iframe
-          src="https://api.leadconnectorhq.com/widget/form/EmCTb97TaFSvqOXFPOfU"
-          class="ghl"
-          id="popup-EmCTb97TaFSvqOXFPOfU"
-          data-layout="{'id':'INLINE'}"
-          data-trigger-type="alwaysShow"
-          data-trigger-value=""
-          data-activation-type="alwaysActivated"
-          data-activation-value=""
-          data-deactivation-type="neverDeactivate"
-          data-deactivation-value=""
-          data-form-name="LR Website Quick Form"
-          data-height="520"
-          data-layout-iframe-id="popup-EmCTb97TaFSvqOXFPOfU"
-          data-form-id="EmCTb97TaFSvqOXFPOfU"
-          title="Book a free call"
-          loading="lazy"
-        ></iframe>
+        src="https://api.leadconnectorhq.com/widget/form/EmCTb97TaFSvqOXFPOfU"
+        class="ghl ghl--pop"
+        title="Book a free call"
+      ></iframe>
       <p class="book__alt">In a hurry? <a href="sms:+15872074956">Text us now</a></p>
     </div>
   </dialog>
@@ -173,6 +160,6 @@ const year = 2026;
   .book__x { position: absolute; right: 14px; top: 12px; width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--line-2); background: rgba(255, 255, 255, 0.04); color: inherit; font-size: 24px; line-height: 1; cursor: pointer; }
   .book__title { font-size: clamp(28px, 4vw, 36px); letter-spacing: -0.035em; font-weight: 800; margin: 0 40px 6px 0; }
   .book__sub { color: var(--muted); font-size: 15.5px; margin-bottom: 14px; }
-  .book .ghl { width: 100%; min-height: 520px; border: none; border-radius: 14px; display: block; }
+  .book .ghl { width: 100%; height: min(600px, calc(100svh - 260px)); min-height: 420px; border: none; border-radius: 14px; display: block; }
   .book__alt { margin-top: 12px; text-align: center; color: var(--muted); font-size: 15px; } .book__alt a { color: var(--cyan); font-weight: 700; }
 </style>
