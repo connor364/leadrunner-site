@@ -1,0 +1,66 @@
+---
+import Base from '../layouts/Base.astro';
+import Logos from '../components/Logos.astro';
+import TextCta from '../components/TextCta.astro';
+const team = [
+  { name: 'Connor de Groot', role: 'CEO & Co-founder', img: '/img/team-1.webp', bio: 'Builds your ads, website and systems, start to finish.' },
+  { name: 'Jared Beisel', role: 'COO & Co-founder', img: '/img/team-2.webp', bio: 'Usually your first call. Figures out what your business actually needs.' },
+];
+---
+<Base title="About | LeadRunner Digital" description="LeadRunner is an Edmonton team helping service businesses get found, answer every customer and run smarter with AI." page="about">
+  <section class="ahero">
+    <div class="glow glow--blue" style="width:800px;height:800px;left:-300px;top:-200px"></div>
+    <div class="wrap ahero__in">
+      <div>
+        <h1 class="ahero__title" data-reveal>Fast is the <span class="grad">whole point.</span></h1>
+        <p class="ahero__p" data-reveal style="--i:1">Customers go with whoever gets back to them first. We started LeadRunner in Edmonton in 2023 to make sure that's you. Now we build whatever a business needs to win online.</p>
+      </div>
+      <div class="ahero__mascot" aria-hidden="true">
+        <div class="mascot__ring"></div>
+        <img src="/img/mascot.png" alt="" data-parallax="-0.1" />
+      </div>
+    </div>
+  </section>
+
+  <section class="section team">
+    <div class="wrap">
+      <h2 class="big" data-reveal>Meet <span class="grad">the team.</span></h2>
+      <div class="team__grid">
+        {team.map((m, i) => (
+          <article class="member" data-reveal style={`--i:${i}`}>
+            <div class="member__img"><img src={m.img} alt={m.name} loading="lazy" /></div>
+            <div class="member__copy"><b>{m.name}</b><span>{m.role}</span><p>{m.bio}</p></div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <Logos label="Businesses we've worked with" />
+  <TextCta />
+</Base>
+
+<style>
+  .ahero { position: relative; padding: 170px 0 100px; overflow: clip; background: radial-gradient(100% 80% at 70% 120%, #0a56b4 0%, #06306e 30%, #020a1c 70%); }
+  .ahero__in { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 40px; align-items: center; }
+  .ahero__title { font-size: clamp(58px, 9vw, 140px); line-height: 0.9; letter-spacing: -0.055em; font-weight: 800; }
+  .ahero__p { font-size: clamp(19px, 1.8vw, 24px); color: var(--muted); max-width: 34ch; margin-top: 30px; line-height: 1.45; }
+  .ahero__mascot { position: relative; aspect-ratio: 1; display: grid; place-items: center; }
+  .mascot__ring { position: absolute; inset: 6%; border-radius: 50%; background: radial-gradient(circle at 50% 40%, rgba(126, 224, 247, 0.35), rgba(30, 155, 255, 0.1) 50%, transparent 70%); border: 1px solid var(--line-2); }
+  .mascot__ring::after { content: ''; position: absolute; inset: -8%; border-radius: 50%; border: 1px dashed rgba(126, 224, 247, 0.3); animation: spin 40s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .ahero__mascot img { position: relative; width: 80%; filter: drop-shadow(0 30px 60px rgba(0, 0, 0, 0.5)); }
+  @media (max-width: 900px) { .ahero__in { grid-template-columns: 1fr; } .ahero__mascot { max-width: 340px; margin: 0 auto; } }
+  .big { font-size: clamp(52px, 7.4vw, 116px); line-height: 0.92; letter-spacing: -0.055em; font-weight: 800; margin-bottom: clamp(40px, 5vw, 64px); }
+  .team__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 420px)); gap: 20px; }
+  .member { border-radius: 32px; overflow: hidden; background: linear-gradient(180deg, #0b2452, #061535); border: 1px solid var(--line); }
+  .member:nth-child(2) { margin-top: 60px; }
+  .member__img { aspect-ratio: 4 / 5; overflow: hidden; }
+  .member__img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.8s var(--ease); }
+  .member:hover .member__img img { transform: scale(1.05); }
+  .member__copy { padding: 24px 28px 30px; }
+  .member__copy b { display: block; font-size: 26px; letter-spacing: -0.03em; }
+  .member__copy span { display: block; color: var(--cyan); font-weight: 700; margin: 4px 0 12px; }
+  .member__copy p { color: var(--muted); font-size: 17px; }
+  @media (max-width: 700px) { .team__grid { grid-template-columns: 1fr; } .member:nth-child(2) { margin-top: 0; } }
+</style>

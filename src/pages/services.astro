@@ -1,0 +1,60 @@
+---
+import Base from '../layouts/Base.astro';
+import Visual from '../components/Visual.astro';
+import TextCta from '../components/TextCta.astro';
+const blocks = [
+  { id: 'ads', kind: 'ads', h: 'Ads that bring in', g: 'customers.', p: 'Get in front of people who are ready to buy, right now.', list: ['Google Ads', 'Facebook and Instagram ads', 'One flat monthly price', 'We never take a cut of your ad spend'] },
+  { id: 'found', kind: 'found', h: 'Get', g: 'found.', p: 'Be the first business people see when they search for what you do.', list: ['Show up on Google Maps', 'Show up in AI apps like ChatGPT', 'Get more 5-star reviews', 'Content that brings people to you'] },
+  { id: 'calls', kind: 'missed', h: 'Never miss a', g: 'customer.', p: 'Every call, text and message gets answered in seconds, even when you\'re busy.', list: ['Missed calls get a text back', 'AI chat on your site and socials', 'Customers book themselves in', 'Automatic reminders and follow-ups'] },
+  { id: 'websites', kind: 'site', h: 'A website that', g: 'sells.', p: 'A fast, modern site that looks great and turns visitors into bookings.', list: ['Custom design', 'Online booking built in', 'Looks great on every phone', 'Hosting and updates handled'] },
+  { id: 'build', kind: 'build', h: 'We build', g: 'anything.', p: 'AI, automation, CRMs and custom apps. If your business needs it, we can build it.', list: ['AI agents that do the busywork', 'CRM and sales pipeline setup', 'Custom web and mobile apps', 'Connect all your tools together'] },
+];
+---
+<Base title="Services | LeadRunner Digital" description="Get found, never miss a customer, a website that sells, and custom AI and automation. LeadRunner builds it and runs it for you." page="services">
+  <section class="shero">
+    <div class="glow glow--blue" style="width:900px;height:700px;right:-200px;top:-200px"></div>
+    <div class="wrap">
+      <h1 class="shero__title" data-reveal>What we <span class="grad">do.</span></h1>
+      <p class="shero__p" data-reveal style="--i:1">Five simple things that help your business grow. Pick one, or let us run all of it.</p>
+      <nav class="snav" aria-label="Services" data-reveal style="--i:2">
+        {blocks.map((b) => <a href={`#${b.id}`}>{b.h} {b.g}</a>)}
+      </nav>
+    </div>
+  </section>
+
+  {blocks.map((b, i) => (
+    <section class={`blk ${i % 2 ? 'blk--flip' : ''}`} id={b.id}>
+      <div class="wrap blk__in">
+        <div class="blk__copy">
+          <span class="blk__n" data-reveal>0{i + 1}</span>
+          <h2 class="big" data-reveal style="--i:1">{b.h} <span class="grad">{b.g}</span></h2>
+          <p class="blk__p" data-reveal style="--i:2">{b.p}</p>
+          <ul class="blk__list">{b.list.map((l, j) => <li data-reveal style={`--i:${j + 3}`}>{l}</li>)}</ul>
+        </div>
+        <div class="blk__vis" data-reveal="scale"><Visual kind={b.kind as any} /></div>
+      </div>
+    </section>
+  ))}
+
+  <TextCta />
+</Base>
+
+<style>
+  .shero { position: relative; padding: 170px 0 60px; overflow: clip; }
+  .shero__title { font-size: clamp(64px, 11vw, 170px); line-height: 0.9; letter-spacing: -0.06em; font-weight: 800; }
+  .shero__p { font-size: clamp(19px, 1.8vw, 24px); color: var(--muted); max-width: 32ch; margin: 28px 0 40px; line-height: 1.45; }
+  .snav { display: flex; flex-wrap: wrap; gap: 10px; }
+  .snav a { padding: 12px 20px; border-radius: 999px; border: 1px solid var(--line-2); text-decoration: none; font-weight: 700; font-size: 15px; transition: all 0.25s; background: rgba(30, 155, 255, 0.06); }
+  .snav a:hover { border-color: var(--cyan); background: rgba(126, 224, 247, 0.12); }
+  .big { font-size: clamp(52px, 7.4vw, 116px); line-height: 0.92; letter-spacing: -0.055em; font-weight: 800; }
+  .blk { padding: clamp(80px, 10vw, 140px) 0; }
+  .blk__in { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: clamp(32px, 6vw, 90px); align-items: center; }
+  .blk--flip .blk__vis { order: -1; }
+  .blk__n { display: block; font-weight: 800; color: var(--cyan); font-size: 16px; letter-spacing: 0.1em; margin-bottom: 18px; }
+  .blk__p { font-size: clamp(19px, 1.7vw, 23px); color: var(--muted); line-height: 1.45; max-width: 26ch; margin: 26px 0 28px; }
+  .blk__list { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
+  .blk__list li { display: flex; align-items: center; gap: 14px; font-size: 18px; font-weight: 700; }
+  .blk__list li::before { content: '✓'; width: 30px; height: 30px; flex: none; border-radius: 50%; display: grid; place-items: center; background: var(--grad); color: #021029; font-size: 14px; font-weight: 900; }
+  .blk__vis { height: min(560px, 70svh); }
+  @media (max-width: 900px) { .blk__in { grid-template-columns: 1fr; } .blk--flip .blk__vis { order: 0; } .blk__vis { height: 440px; } }
+</style>

@@ -1,0 +1,134 @@
+---
+// The steps scroll past; the phone beside them shows exactly what each step says.
+const steps = [
+  { n: '01', t: 'A customer finds you.', b: 'They search on Google and your business is right at the top.' },
+  { n: '02', t: "They call. You're busy.", b: "You're on a job or with a client. Normally, that customer is gone." },
+  { n: '03', t: 'They get a text in seconds.', b: 'Your business replies for you, instantly, any time of day.' },
+  { n: '04', t: 'They book themselves in.', b: 'It lands right on your calendar. You just show up.' },
+];
+---
+<section class="demo section" data-demo aria-labelledby="demo-title">
+  <div class="glow glow--royal" style="width:900px;height:900px;right:-300px;top:10%"></div>
+  <div class="wrap">
+    <h2 class="h2 demo__title" id="demo-title" data-reveal>Never miss <span class="grad">another customer.</span></h2>
+    <div class="demo__grid">
+      <ol class="demo__steps">
+        <span class="demo__rail" aria-hidden="true"><i data-demo-bar></i></span>
+        {steps.map((s) => (
+          <li class="demo__step" data-step>
+            <span class="demo__n">{s.n}</span>
+            <h3>{s.t}</h3>
+            <p>{s.b}</p>
+          </li>
+        ))}
+      </ol>
+      <div class="demo__stick">
+        <div class="demo__phone-wrap">
+          <div class="phone" data-phone data-state="0" aria-hidden="true">
+            <div class="phone__screen">
+              <div class="phone__island"></div>
+              <div class="phone__bar"><span>2:14</span><span>5G ●●●</span></div>
+
+              <div class="scr scr--search" data-show="0" data-hide="1">
+                <div class="g-bar"><span class="g-dot"></span>plumber near me</div>
+                <div class="g-res g-res--you"><small>Top result</small><b>Your Business</b><span>★★★★★ · Open now</span><em>Call</em></div>
+                <div class="g-res"><b>Another company</b><span>★★★☆☆</span></div>
+                <div class="g-res"><b>Someone else</b><span>★★★★☆</span></div>
+              </div>
+
+              <div class="scr scr--call" data-show="1" data-hide="2">
+                <div class="call__av"><img src="/img/mascot.png" alt="" /></div>
+                <b>Your Business</b>
+                <small>Calling…</small>
+                <span class="call__miss">Missed call</span>
+              </div>
+
+              <div class="scr scr--thread" data-show="2">
+                <div class="thread__head"><span class="thread__av">YB</span><span><b>Your Business</b><small>Text message</small></span></div>
+                <div class="thread__msgs">
+                  <span class="msg msg--meta">Missed call · 2:14 PM</span>
+                  <span class="msg msg--out">Hi! Sorry we missed your call. How can we help today?</span>
+                  <span class="msg msg--in" data-show="2">Leaky pipe under the sink. Can you come this week?</span>
+                  <span class="msg msg--out" data-show="3">We can! Thursday at 10:30?</span>
+                  <span class="msg msg--in" data-show="3">Perfect 👍</span>
+                  <span class="msg msg--booked" data-show="3"><b>✓ Booked · Thu 10:30 AM</b><small>Added to your calendar</small></span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <p class="demo__tag">Example</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .demo { overflow: clip; }
+  .demo__title { max-width: 14ch; margin-bottom: clamp(24px, 4vw, 48px); font-size: clamp(44px, 6.4vw, 96px); }
+  .demo__grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 6vw, 100px); position: relative; }
+  .demo__steps { list-style: none; margin: 0; padding: 0 0 0 44px; position: relative; }
+  .demo__rail { position: absolute; left: 10px; top: 8px; bottom: 8px; width: 3px; background: var(--line); border-radius: 2px; overflow: hidden; }
+  .demo__rail i { position: absolute; inset: 0; background: var(--grad); transform-origin: top; transform: scaleY(0); }
+  .demo__step { min-height: 72vh; display: flex; flex-direction: column; justify-content: center; opacity: 0.25; transition: opacity 0.5s var(--ease), transform 0.6s var(--ease); position: relative; }
+  .demo__step::before { content: ''; position: absolute; left: -41px; top: 50%; width: 16px; height: 16px; margin-top: -48px; border-radius: 50%; background: var(--bg); border: 2px solid var(--line-2); transition: all 0.4s; }
+  .demo__step.is-active { opacity: 1; transform: translateX(8px); }
+  .demo__step.is-active::before { background: var(--cyan); border-color: var(--cyan); box-shadow: 0 0 0 8px rgba(126, 224, 247, 0.18); }
+  .demo__n { font-weight: 800; font-size: 15px; letter-spacing: 0.12em; color: var(--cyan); margin-bottom: 12px; }
+  .demo__step h3 { font-size: clamp(34px, 4vw, 60px); line-height: 1.02; letter-spacing: -0.04em; font-weight: 800; margin-bottom: 14px; }
+  .demo__step p { color: var(--muted); max-width: 32ch; font-size: clamp(18px, 1.5vw, 21px); }
+  .demo__stick { position: relative; }
+  .demo__phone-wrap { position: sticky; top: calc(50svh - 320px); display: flex; flex-direction: column; align-items: center; }
+  .demo__tag { margin-top: 14px; font-size: 12px; color: var(--faint); }
+
+  .phone { width: 310px; height: 620px; border-radius: 50px; padding: 11px; background: linear-gradient(160deg, #2b3f66, #101b33 45%, #08112a); box-shadow: 0 0 0 1px rgba(160, 200, 255, 0.2), 0 60px 120px -30px rgba(0, 0, 0, 0.85), 0 0 160px -20px rgba(30, 155, 255, 0.6); }
+  .phone__screen { position: relative; height: 100%; border-radius: 40px; overflow: hidden; background: #050d22; }
+  .phone__island { position: absolute; top: 10px; left: 50%; width: 94px; height: 26px; margin-left: -47px; border-radius: 20px; background: #000; z-index: 3; }
+  .phone__bar { position: relative; z-index: 2; display: flex; justify-content: space-between; padding: 14px 28px 0; font-size: 12.5px; font-weight: 700; height: 44px; }
+  .phone [data-show] { opacity: 0; transition: opacity 0.6s var(--ease), transform 0.7s var(--ease); }
+  .phone [data-show].on { opacity: 1; }
+  .scr { position: absolute; inset: 0; }
+  .scr:not(.on) { transform: scale(0.96); }
+
+  .scr--search { padding: 60px 16px 0; background: #f4f7fd; color: #1a1f2e; display: flex; flex-direction: column; gap: 10px; }
+  .g-bar { display: flex; align-items: center; gap: 10px; padding: 12px 16px; border-radius: 999px; background: #fff; box-shadow: 0 4px 14px rgba(20, 40, 90, 0.15); font-weight: 600; font-size: 14.5px; }
+  .g-dot { width: 18px; height: 18px; border-radius: 50%; background: conic-gradient(#4285f4 0 25%, #34a853 0 50%, #fbbc05 0 75%, #ea4335 0); }
+  .g-res { position: relative; padding: 14px 16px; border-radius: 16px; background: #fff; display: grid; gap: 2px; box-shadow: 0 2px 8px rgba(20, 40, 90, 0.08); }
+  .g-res b { font-size: 16px; color: #1a0dab; } .g-res span { font-size: 12.5px; color: #5f6368; } .g-res small { font-size: 10.5px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: #0a56b4; }
+  .g-res--you { outline: 2px solid #1e9bff; box-shadow: 0 10px 30px -8px rgba(30, 155, 255, 0.6); }
+  .g-res em { position: absolute; right: 14px; top: 50%; translate: 0 -50%; font-style: normal; font-weight: 800; font-size: 13px; padding: 8px 14px; border-radius: 999px; background: #0a56b4; color: #fff; animation: tapme 1.6s infinite; }
+  @keyframes tapme { 50% { box-shadow: 0 0 0 10px rgba(30, 155, 255, 0); transform: scale(1.05); } 0% { box-shadow: 0 0 0 0 rgba(30, 155, 255, 0.5); } }
+
+  .scr--call { display: flex; flex-direction: column; align-items: center; padding-top: 120px; background: radial-gradient(80% 60% at 50% 25%, #12306a, #050d22); }
+  .call__av { width: 96px; height: 96px; border-radius: 50%; background: #e8f0ff; display: grid; place-items: center; overflow: hidden; margin-bottom: 16px; }
+  .call__av img { width: 80%; }
+  .scr--call b { font-size: 25px; letter-spacing: -0.02em; } .scr--call small { color: var(--muted); margin-top: 4px; }
+  .call__miss { margin-top: 70px; color: #ff9a9d; padding: 10px 18px; border-radius: 999px; background: rgba(229, 72, 77, 0.16); border: 1px solid rgba(229, 72, 77, 0.5); font-weight: 700; animation: shake 2.4s infinite; }
+  @keyframes shake { 0%, 80%, 100% { transform: none; } 84% { transform: translateX(-4px); } 88% { transform: translateX(4px); } 92% { transform: translateX(-2px); } }
+
+  .scr--thread { top: 44px; display: flex; flex-direction: column; }
+  .thread__head { display: flex; align-items: center; gap: 10px; padding: 8px 16px 12px; border-bottom: 1px solid var(--line); }
+  .thread__av { width: 34px; height: 34px; border-radius: 50%; background: var(--grad); color: #021029; display: grid; place-items: center; font-weight: 800; font-size: 13px; }
+  .thread__head b { display: block; font-size: 14px; } .thread__head small { font-size: 11.5px; color: var(--muted); }
+  .thread__msgs { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; gap: 8px; padding: 12px; }
+  .msg { max-width: 84%; padding: 10px 14px; border-radius: 18px; font-size: 14.5px; line-height: 1.38; }
+  .msg[data-show]:not(.on) { display: none; }
+  .msg--out { align-self: flex-start; background: #12306a; border-bottom-left-radius: 6px; }
+  .msg--in { align-self: flex-end; background: var(--grad); color: #021029; font-weight: 600; border-bottom-right-radius: 6px; }
+  .msg--meta { align-self: center; font-size: 10.5px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--faint); padding: 2px; }
+  .msg--booked { align-self: stretch; max-width: none; background: rgba(126, 224, 247, 0.12); border: 1px solid var(--cyan); display: grid; gap: 2px; text-align: center; }
+  .msg--booked b { color: var(--cyan); font-size: 16px; } .msg--booked small { color: var(--muted); font-size: 12px; }
+
+  @media (max-width: 900px) {
+    .demo__grid { grid-template-columns: 1fr; }
+    .demo__stick { order: -1; position: sticky; top: 72px; z-index: 2; height: 0; }
+    .demo__phone-wrap { position: absolute; right: -10px; top: 0; transform: scale(0.5); transform-origin: top right; }
+    .demo__tag { display: none; }
+    .demo__steps { padding-right: 150px; padding-left: 34px; }
+    .demo__step { min-height: 64vh; }
+    .demo__step h3 { font-size: 30px; }
+    .demo__step p { font-size: 16.5px; }
+    .demo__step::before { left: -31px; }
+    .demo__rail { left: 4px; }
+  }
+</style>

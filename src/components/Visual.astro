@@ -1,0 +1,150 @@
+---
+// Animated visuals drawn in code, each one showing exactly what its section says.
+// kind: found | missed | site | build
+interface Props { kind: 'ads' | 'found' | 'missed' | 'site' | 'build'; }
+const { kind } = Astro.props;
+const tiles = ['CRM', 'AI agent', 'Booking', 'Invoices', 'Reviews', 'Dashboards', 'Custom apps', 'Follow-ups'];
+---
+<div class={`vis vis--${kind}`} aria-hidden="true">
+  {kind === 'ads' && (
+    <div class="ads">
+      <div class="ad">
+        <div class="ad__top"><span class="ad__av"><img src="/img/mascot.png" alt="" /></span><span><b>Your Business</b><small>Sponsored</small></span></div>
+        <div class="ad__img"><span class="ad__big">Book this week.</span><span class="ad__sm">Fast, friendly, local.</span></div>
+        <div class="ad__foot"><span>yourbusiness.ca</span><em>Book now</em></div>
+      </div>
+      <div class="lead lead--1"><i class="lead__fb">f</i><span><b>New lead</b><small>from Facebook</small></span></div>
+      <div class="lead lead--2"><i class="lead__g">G</i><span><b>New lead</b><small>from Google</small></span></div>
+      <div class="lead lead--3"><i class="lead__ig">◎</i><span><b>New lead</b><small>from Instagram</small></span></div>
+    </div>
+  )}
+  {kind === 'found' && (
+    <div class="found">
+      <div class="found__bar"><span class="found__g">G</span><span class="found__type">plumber near me</span><span class="found__caret"></span></div>
+      <div class="found__res found__res--you"><span class="found__ad">Top result</span><b>Your Business</b><small>★★★★★ · Open now · 4 min away</small><span class="found__call">Call</span></div>
+      <div class="found__res"><b>Another company</b><small>★★★☆☆ · Closes soon</small></div>
+      <div class="found__res"><b>Someone else</b><small>★★★★☆ · 25 min away</small></div>
+      <div class="found__ai"><i></i><span>AI assistant: <b>"Your Business is a great choice nearby."</b></span></div>
+    </div>
+  )}
+  {kind === 'missed' && (
+    <div class="missed">
+      <div class="m m1"><span class="m__ic">✆</span>Missed call · 2:14 PM</div>
+      <div class="m m2">Hi! Sorry we missed you. How can we help today?</div>
+      <div class="m m3">Can you come out this week?</div>
+      <div class="m m4">Yes! Thursday at 10:30 work?</div>
+      <div class="m m5"><b>✓ Booked</b> Thursday · 10:30 AM</div>
+    </div>
+  )}
+  {kind === 'site' && (
+    <div class="site">
+      <div class="site__bar"><i></i><i></i><i></i><span>yourbusiness.ca</span></div>
+      <div class="site__body">
+        <div class="site__nav"><span class="site__logo"></span><span></span><span></span><span></span></div>
+        <div class="site__h1"></div><div class="site__h2"></div>
+        <div class="site__btn">Book now</div>
+        <div class="site__cards"><span></span><span></span><span></span></div>
+        <div class="site__cursor"></div>
+      </div>
+      <div class="site__toast"><b>New booking</b><small>from your website · just now</small></div>
+    </div>
+  )}
+  {kind === 'build' && (
+    <div class="build">
+      <div class="build__core"><img src="/img/mascot.png" alt="" /><span>Your business</span></div>
+      {tiles.map((t, i) => <div class="build__tile" style={`--a:${(i / tiles.length) * 360}deg;--d:${i * 0.35}s`}><span>{t}</span></div>)}
+      <div class="build__ring"></div>
+    </div>
+  )}
+</div>
+
+<style>
+  .vis { position: relative; width: 100%; height: 100%; min-height: 380px; display: grid; place-items: center; overflow: hidden; border-radius: 32px; background: radial-gradient(80% 80% at 50% 40%, #0f3a86 0%, #062052 50%, #04102b 100%); }
+  .vis::before { content: ''; position: absolute; width: 70%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle, rgba(126, 224, 247, 0.35), transparent 65%); filter: blur(40px); animation: breathe 6s ease-in-out infinite; }
+  @keyframes breathe { 50% { transform: scale(1.2); opacity: 0.7; } }
+
+  /* ads */
+  .ads { position: relative; width: min(360px, 78%); }
+  .ad { position: relative; border-radius: 22px; overflow: hidden; background: #fff; color: #10172a; box-shadow: 0 40px 80px -24px rgba(0, 0, 0, 0.7); animation: adfloat 6s ease-in-out infinite; }
+  @keyframes adfloat { 50% { transform: translateY(-10px) rotate(-1deg); } }
+  .ad__top { display: flex; align-items: center; gap: 10px; padding: 12px 14px; }
+  .ad__av { width: 36px; height: 36px; border-radius: 50%; background: #e8f0ff; display: grid; place-items: center; overflow: hidden; }
+  .ad__av img { width: 82%; }
+  .ad__top b { display: block; font-size: 14.5px; } .ad__top small { color: #65708a; font-size: 12px; }
+  .ad__img { aspect-ratio: 1.15; display: grid; align-content: end; gap: 4px; padding: 22px; color: #fff; background: radial-gradient(70% 70% at 70% 30%, #7ee0f7 0%, #1e9bff 40%, #0a56b4 80%); }
+  .ad__big { font-size: 34px; font-weight: 800; letter-spacing: -0.04em; line-height: 1; }
+  .ad__sm { font-weight: 600; opacity: 0.9; }
+  .ad__foot { display: flex; align-items: center; justify-content: space-between; padding: 12px 14px; background: #f1f4fb; font-size: 13px; color: #65708a; }
+  .ad__foot em { font-style: normal; font-weight: 800; color: #fff; background: #0a56b4; padding: 8px 14px; border-radius: 10px; animation: press 6s infinite; }
+  .lead { position: absolute; display: flex; align-items: center; gap: 10px; padding: 10px 16px 10px 10px; border-radius: 16px; background: rgba(4, 16, 43, 0.92); border: 1px solid var(--cyan); box-shadow: 0 20px 40px -12px rgba(0, 0, 0, 0.6); white-space: nowrap; opacity: 0; animation: leadin 7.5s var(--ease) infinite; }
+  .lead b { display: block; font-size: 14px; color: var(--cyan); } .lead small { color: var(--muted); font-size: 12px; }
+  .lead i { width: 32px; height: 32px; border-radius: 10px; display: grid; place-items: center; font-style: normal; font-weight: 800; color: #fff; }
+  .lead__fb { background: #1877f2; } .lead__g { background: conic-gradient(#4285f4 0 25%, #34a853 0 50%, #fbbc05 0 75%, #ea4335 0); } .lead__ig { background: linear-gradient(45deg, #f9ce34, #ee2a7b, #6228d7); }
+  .lead--1 { top: 8%; right: -26%; animation-delay: 0.8s; }
+  .lead--2 { top: 44%; left: -30%; animation-delay: 2.6s; }
+  .lead--3 { bottom: 6%; right: -22%; animation-delay: 4.4s; }
+  @keyframes leadin { 0% { opacity: 0; transform: translateY(14px) scale(0.92); } 6%, 80% { opacity: 1; transform: none; } 90%, 100% { opacity: 0; transform: translateY(-8px); } }
+  @media (max-width: 600px) { .lead--1 { right: -12%; } .lead--2 { left: -14%; } .lead--3 { right: -8%; } }
+
+  /* found */
+  .found { position: relative; width: min(420px, 86%); display: grid; gap: 10px; }
+  .found__bar { display: flex; align-items: center; gap: 12px; padding: 14px 18px; border-radius: 999px; background: #fff; color: #1a1f2e; font-weight: 600; font-size: 16px; box-shadow: 0 20px 50px -15px rgba(0, 0, 0, 0.6); }
+  .found__g { width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; font-weight: 800; color: #fff; background: conic-gradient(#4285f4 0 25%, #34a853 0 50%, #fbbc05 0 75%, #ea4335 0); font-size: 13px; }
+  .found__type { display: inline-block; overflow: hidden; white-space: nowrap; width: 15ch; animation: type 7s steps(15) infinite; }
+  @keyframes type { 0% { width: 0; } 30%, 100% { width: 15ch; } }
+  .found__caret { width: 2px; height: 20px; background: #1e9bff; animation: blink 1s steps(1) infinite; margin-left: -10px; }
+  @keyframes blink { 50% { opacity: 0; } }
+  .found__res { position: relative; padding: 14px 18px; border-radius: 18px; background: rgba(4, 16, 43, 0.75); border: 1px solid var(--line-2); display: grid; gap: 2px; opacity: 0.55; }
+  .found__res b { font-size: 16px; } .found__res small { color: var(--muted); font-size: 13px; }
+  .found__res--you { opacity: 1; background: linear-gradient(120deg, rgba(30, 155, 255, 0.35), rgba(126, 224, 247, 0.12)); border-color: rgba(126, 224, 247, 0.7); box-shadow: 0 0 50px -10px rgba(126, 224, 247, 0.6); animation: rise 7s var(--ease) infinite; }
+  @keyframes rise { 0%, 28% { transform: translateY(16px) scale(0.96); opacity: 0; } 40%, 100% { transform: none; opacity: 1; } }
+  .found__ad { font-size: 11px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--cyan); }
+  .found__call { position: absolute; right: 16px; top: 50%; translate: 0 -50%; padding: 8px 16px; border-radius: 999px; background: var(--grad); color: #021029; font-weight: 800; font-size: 14px; animation: tap 7s infinite; }
+  @keyframes tap { 0%, 55% { transform: scale(1); } 60% { transform: scale(0.9); box-shadow: 0 0 0 0 rgba(126, 224, 247, 0.7); } 70% { transform: scale(1); box-shadow: 0 0 0 16px rgba(126, 224, 247, 0); } }
+  .found__ai { display: flex; gap: 10px; align-items: center; padding: 12px 16px; border-radius: 16px; background: rgba(2, 10, 28, 0.85); border: 1px dashed rgba(126, 224, 247, 0.5); font-size: 13.5px; color: var(--muted); animation: rise 7s 0.4s var(--ease) infinite; }
+  .found__ai b { color: var(--text); } .found__ai i { width: 18px; height: 18px; flex: none; border-radius: 6px; background: var(--grad); }
+
+  /* missed */
+  .missed { position: relative; width: min(380px, 86%); display: flex; flex-direction: column; gap: 10px; }
+  .m { padding: 12px 16px; border-radius: 20px; font-size: 15px; font-weight: 600; opacity: 0; animation: pop 9s var(--ease) infinite; max-width: 85%; }
+  .m1 { align-self: center; background: rgba(229, 72, 77, 0.16); border: 1px solid rgba(229, 72, 77, 0.5); color: #ff9a9d; border-radius: 999px; display: flex; gap: 8px; align-items: center; animation-delay: 0s; }
+  .m2 { align-self: flex-start; background: #12306a; border-bottom-left-radius: 6px; animation-delay: 0.9s; }
+  .m3 { align-self: flex-end; background: var(--grad); color: #021029; border-bottom-right-radius: 6px; animation-delay: 2.2s; }
+  .m4 { align-self: flex-start; background: #12306a; border-bottom-left-radius: 6px; animation-delay: 3.3s; }
+  .m5 { align-self: stretch; max-width: none; text-align: center; background: rgba(126, 224, 247, 0.12); border: 1px solid var(--cyan); color: var(--text); animation-delay: 4.4s; font-size: 17px; }
+  .m5 b { color: var(--cyan); margin-right: 6px; }
+  @keyframes pop { 0% { opacity: 0; transform: translateY(14px) scale(0.96); } 6%, 85% { opacity: 1; transform: none; } 95%, 100% { opacity: 0; transform: translateY(-6px); } }
+
+  /* site */
+  .site { position: relative; width: min(520px, 90%); border-radius: 18px; overflow: visible; }
+  .site__bar { display: flex; align-items: center; gap: 6px; height: 34px; padding: 0 14px; background: #0e1c3b; border-radius: 16px 16px 0 0; border: 1px solid var(--line-2); border-bottom: 0; }
+  .site__bar i { width: 10px; height: 10px; border-radius: 50%; background: rgba(255, 255, 255, 0.2); }
+  .site__bar span { margin-left: 12px; font-size: 12px; color: var(--faint); padding: 3px 12px; border-radius: 8px; background: rgba(255, 255, 255, 0.06); }
+  .site__body { position: relative; padding: 22px 24px 26px; background: linear-gradient(160deg, #f5f8ff, #dde8ff); border-radius: 0 0 16px 16px; display: grid; gap: 12px; box-shadow: 0 40px 80px -30px rgba(0, 0, 0, 0.8); }
+  .site__nav { display: flex; gap: 10px; align-items: center; margin-bottom: 10px; }
+  .site__nav span { height: 8px; width: 40px; border-radius: 4px; background: #c4d2ee; }
+  .site__nav .site__logo { width: 70px; height: 14px; background: #0a56b4; margin-right: auto; }
+  .site__h1 { height: 26px; width: 80%; border-radius: 8px; background: #0b1b3d; }
+  .site__h2 { height: 26px; width: 55%; border-radius: 8px; background: linear-gradient(90deg, #1e9bff, #7ee0f7); }
+  .site__btn { justify-self: start; margin-top: 8px; padding: 12px 22px; border-radius: 999px; background: #0a56b4; color: #fff; font-weight: 800; font-size: 14px; animation: press 6s infinite; }
+  @keyframes press { 0%, 45% { transform: scale(1); } 50% { transform: scale(0.92); box-shadow: 0 0 0 0 rgba(30, 155, 255, 0.6); } 60% { transform: scale(1); box-shadow: 0 0 0 18px rgba(30, 155, 255, 0); } }
+  .site__cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 10px; }
+  .site__cards span { height: 64px; border-radius: 12px; background: #fff; box-shadow: 0 6px 16px -8px rgba(10, 40, 100, 0.35); }
+  .site__cursor { position: absolute; width: 20px; height: 20px; left: 70%; top: 85%; background: #021029; clip-path: polygon(0 0, 0 100%, 30% 72%, 52% 100%, 66% 92%, 45% 66%, 82% 66%); animation: cursor 6s var(--ease) infinite; }
+  @keyframes cursor { 0% { left: 75%; top: 90%; } 40%, 55% { left: 18%; top: 48%; } 100% { left: 75%; top: 90%; } }
+  .site__toast { position: absolute; right: -16px; top: 40px; padding: 14px 18px; border-radius: 16px; background: rgba(4, 16, 43, 0.92); border: 1px solid var(--cyan); display: grid; box-shadow: 0 20px 50px -10px rgba(0, 0, 0, 0.6); animation: toast 6s var(--ease) infinite; }
+  .site__toast b { color: var(--cyan); font-size: 15px; } .site__toast small { color: var(--muted); font-size: 12px; }
+  @keyframes toast { 0%, 55% { opacity: 0; transform: translateY(10px) scale(0.95); } 62%, 92% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+
+  /* build */
+  .build { position: relative; width: min(460px, 92%); aspect-ratio: 1; }
+  .build__ring { position: absolute; inset: 12%; border-radius: 50%; border: 1px dashed rgba(126, 224, 247, 0.35); animation: spin 30s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .build__core { position: absolute; left: 50%; top: 50%; width: 34%; aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; background: radial-gradient(circle at 50% 35%, #ffffff, #cfe3ff); display: grid; place-items: center; align-content: center; gap: 2px; box-shadow: 0 0 0 10px rgba(126, 224, 247, 0.12), 0 0 80px rgba(126, 224, 247, 0.5); z-index: 2; }
+  .build__core img { width: 58%; }
+  .build__core span { font-size: clamp(10px, 1.1vw, 13px); font-weight: 800; color: #0a2a66; }
+  .build__tile { position: absolute; left: 50%; top: 50%; transform: rotate(var(--a)) translate(clamp(130px, 18vw, 190px)) rotate(calc(var(--a) * -1)); z-index: 3; }
+  .build__tile span { display: block; translate: -50% -50%; padding: 10px 16px; border-radius: 999px; background: rgba(4, 16, 43, 0.9); border: 1px solid var(--line-2); font-weight: 700; font-size: 14px; white-space: nowrap; animation: lit 4s var(--d) infinite; }
+  @keyframes lit { 0%, 20%, 100% { border-color: var(--line-2); box-shadow: none; } 8% { border-color: var(--cyan); box-shadow: 0 0 30px -4px rgba(126, 224, 247, 0.8); color: var(--cyan); } }
+  @media (max-width: 600px) { .build__tile { transform: rotate(var(--a)) translate(128px) rotate(calc(var(--a) * -1)); } .build__tile span { font-size: 12px; padding: 7px 11px; } .site__toast { right: 0; } }
+</style>

@@ -1,0 +1,134 @@
+---
+import '../styles/global.css';
+interface Props { title: string; description: string; page: 'home' | 'services' | 'about' | 'contact'; }
+const { title, description, page } = Astro.props;
+const links = [
+  { href: '/', label: 'Home', key: 'home' },
+  { href: '/services/', label: 'Services', key: 'services' },
+  { href: '/about/', label: 'About', key: 'about' },
+  { href: '/contact/', label: 'Contact', key: 'contact' },
+];
+const year = 2026;
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <script is:inline>document.documentElement.classList.add('js')</script>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{title}</title>
+  <meta name="claude:search" content="A multi-page agency website for LeadRunner Digital, an Edmonton marketing and automation agency. Pages for home, services, about and contact cover Google and Meta ads, speed to lead, websites, AI-era SEO, AI automation and custom web apps. Navy and blue design with the roadrunner logo, scroll animations, a phone demo and client results." />
+  <meta name="description" content={description} />
+  <meta name="theme-color" content="#020a1c" />
+  <link rel="icon" href="/img/mascot.png" />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:image" content="/img/hero-render.webp" />
+</head>
+<body class={`page-${page}`}>
+  <header class="nav">
+    <div class="nav__in">
+      <a class="nav__logo" href="/" aria-label="LeadRunner, home"><img src="/img/logo-leadrunner.png" alt="LeadRunner" width="206" height="76" /></a>
+      <nav class="nav__links" aria-label="Main">
+        {links.map((l) => <a href={l.href} aria-current={l.key === page ? 'page' : undefined}>{l.label}</a>)}
+      </nav>
+      <div class="nav__right">
+        <a class="btn btn--primary btn--sm" href="sms:+15872074956">Text us <span class="arr" aria-hidden="true">→</span></a>
+        <button class="nav__burger" aria-label="Open menu" aria-expanded="false" aria-controls="mnav"><span></span><span></span></button>
+      </div>
+    </div>
+    <div class="mnav" id="mnav" hidden>
+      {links.map((l) => <a href={l.href} aria-current={l.key === page ? 'page' : undefined}>{l.label}</a>)}
+      <a class="btn btn--primary" href="sms:+15872074956">Text us</a>
+    </div>
+  </header>
+
+  <main id="main"><slot /></main>
+
+  <footer class="foot">
+    <div class="wrap foot__top">
+      <div class="foot__brand">
+        <img src="/img/logo-leadrunner.png" alt="LeadRunner" width="206" height="76" />
+        <p>Helping businesses get found, answer every customer and run smarter with AI. Based in Edmonton, Alberta.</p>
+      </div>
+      <div class="foot__col">
+        <h4>Pages</h4>
+        {links.map((l) => <a href={l.href}>{l.label}</a>)}
+      </div>
+      <div class="foot__col">
+        <h4>Services</h4>
+        <a href="/services/#ads">Ads</a>
+        <a href="/services/#found">Get found</a>
+        <a href="/services/#calls">Never miss a customer</a>
+        <a href="/services/#websites">Websites</a>
+        <a href="/services/#build">AI &amp; custom builds</a>
+      </div>
+      <div class="foot__col">
+        <h4>Talk to us</h4>
+        <a href="sms:+15872074956">Text 587-207-4956</a>
+        <a href="mailto:jared@leadrunner.ca">jared@leadrunner.ca</a>
+        <span>Mon to Fri, 9am to 5pm</span>
+        <span>Edmonton, AB</span>
+      </div>
+    </div>
+    <div class="wrap foot__bottom">
+      <span>© {year} LeadRunner Digital Inc.</span>
+      <span>Every inquiry, handled instantly.</span>
+    </div>
+  </footer>
+
+  <script>
+    import { startMotion, startDemo } from '../scripts/motion.js';
+    startMotion();
+    startDemo();
+    const btn = document.querySelector('.nav__burger');
+    const menu = document.getElementById('mnav');
+    btn?.addEventListener('click', () => {
+      const open = btn.getAttribute('aria-expanded') === 'true';
+      btn.setAttribute('aria-expanded', String(!open));
+      menu.hidden = open;
+      document.querySelector('.nav')?.classList.toggle('is-open', !open);
+    });
+  </script>
+</body>
+</html>
+
+<style is:global>
+  .nav { position: fixed; inset: 0 0 auto; z-index: 60; transition: transform 0.5s var(--ease), background-color 0.4s, border-color 0.4s, backdrop-filter 0.4s; border-bottom: 1px solid transparent; }
+  .nav.is-solid { background: rgba(2, 10, 28, 0.72); backdrop-filter: blur(16px) saturate(1.3); -webkit-backdrop-filter: blur(16px) saturate(1.3); border-color: var(--line); }
+  .nav.is-hidden { transform: translateY(-100%); }
+  .nav__in { display: flex; align-items: center; justify-content: space-between; height: 84px; max-width: var(--max); margin: 0 auto; padding: 0 var(--pad); gap: 24px; }
+  .nav__logo img { height: 46px; width: auto; }
+  .nav__links { display: flex; gap: 6px; padding: 6px; border-radius: 999px; background: rgba(255, 255, 255, 0.04); border: 1px solid var(--line); }
+  .nav__links a { text-decoration: none; font-size: 15px; font-weight: 600; color: var(--muted); padding: 8px 18px; border-radius: 999px; transition: color 0.2s, background-color 0.2s; }
+  .nav__links a:hover { color: var(--text); }
+  .nav__links a[aria-current='page'] { color: var(--text); background: rgba(30, 155, 255, 0.18); }
+  .nav__right { display: flex; align-items: center; gap: 10px; }
+  .nav__burger { display: none; width: 44px; height: 44px; border-radius: 50%; background: rgba(255, 255, 255, 0.06); border: 1px solid var(--line-2); cursor: pointer; position: relative; }
+  .nav__burger span { position: absolute; left: 13px; right: 13px; height: 2px; background: var(--text); border-radius: 2px; transition: transform 0.3s var(--ease); }
+  .nav__burger span:first-child { top: 17px; } .nav__burger span:last-child { top: 25px; }
+  .nav.is-open .nav__burger span:first-child { transform: translateY(4px) rotate(45deg); }
+  .nav.is-open .nav__burger span:last-child { transform: translateY(-4px) rotate(-45deg); }
+  .mnav { display: grid; gap: 4px; padding: 8px var(--pad) 24px; background: rgba(2, 10, 28, 0.96); border-bottom: 1px solid var(--line); }
+  .mnav a:not(.btn) { text-decoration: none; font-size: 22px; font-weight: 700; letter-spacing: -0.02em; padding: 12px 0; border-bottom: 1px solid var(--line); }
+  .mnav .btn { margin-top: 16px; }
+  .mnav[hidden] { display: none; }
+  @media (max-width: 860px) {
+    .nav__links { display: none; }
+    .nav__burger { display: block; }
+    .nav__right .btn { display: none; }
+    .nav__in { height: 72px; }
+    .nav__logo img { height: 38px; }
+  }
+
+  .foot { border-top: 1px solid var(--line); background: #010717; padding: 72px 0 28px; }
+  .foot__top { display: grid; grid-template-columns: 1.4fr 0.7fr 1fr 1fr; gap: 40px; }
+  .foot__brand img { height: 52px; width: auto; margin-bottom: 18px; }
+  .foot__brand p { color: var(--muted); font-size: 15px; max-width: 36ch; }
+  .foot__col { display: grid; gap: 10px; align-content: start; font-size: 15px; }
+  .foot__col h4 { font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--faint); margin-bottom: 6px; }
+  .foot__col a, .foot__col span { color: var(--muted); text-decoration: none; }
+  .foot__col a:hover { color: var(--text); }
+  .foot__bottom { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-top: 56px; padding-top: 24px; border-top: 1px solid var(--line); color: var(--faint); font-size: 14px; }
+  @media (max-width: 900px) { .foot__top { grid-template-columns: 1fr 1fr; } .foot__brand { grid-column: 1 / -1; } }
+</style>

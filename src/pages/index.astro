@@ -1,0 +1,214 @@
+---
+import Base from '../layouts/Base.astro';
+import Logos from '../components/Logos.astro';
+import PhoneDemo from '../components/PhoneDemo.astro';
+import Visual from '../components/Visual.astro';
+import TextCta from '../components/TextCta.astro';
+const words1 = ['Ads', 'Websites', 'AI agents', 'CRMs', 'Booking', 'SEO'];
+const words2 = ['Automations', 'Custom apps', 'Follow-ups', 'Reviews', 'Dashboards', 'Chatbots'];
+---
+<Base title="LeadRunner Digital | Your business, built for the digital age" description="Ads, websites, AI and automation for service businesses. Whatever your business needs online, LeadRunner builds it and runs it for you. Edmonton, Alberta." page="home">
+
+  <!-- HERO -->
+  <section class="hero" data-hero>
+    <div class="hero__bg" aria-hidden="true">
+      <img data-hero-img src="/img/hero-render.webp" alt="" width="1369" height="748" fetchpriority="high" />
+      <div class="hero__fade"></div>
+    </div>
+    <div class="wrap hero__in">
+      <div class="hero__copy" data-hero-copy>
+        <h1 class="hero__title"><span class="hl"><span>Your business,</span></span> <span class="hl"><span class="grad">built for the</span></span> <span class="hl"><span class="grad">digital age.</span></span></h1>
+        <p class="hero__lede">Ads, websites, AI and automation. Whatever your business needs online, we build it and run it for you.</p>
+        <div class="hero__ctas">
+          <a class="btn btn--primary btn--lg" href="sms:+15872074956">Text us <span class="arr" aria-hidden="true">→</span></a>
+          <a class="btn btn--ghost btn--lg" href="/contact/">Book a call</a>
+        </div>
+      </div>
+    </div>
+    <div class="hero__chips" aria-hidden="true">
+      <div class="chip chip--a" data-chip><span class="chip__ic chip__ic--red">✆</span><b>Missed call</b></div>
+      <div class="chip chip--b" data-chip><span class="chip__ic">✉</span><b>Texted back in seconds</b></div>
+      <div class="chip chip--c" data-chip><span class="chip__ic chip__ic--ok">✓</span><b>Booked</b></div>
+    </div>
+  </section>
+
+  <Logos />
+
+  <!-- ADS -->
+  <section class="row section" id="what">
+    <div class="wrap row__in">
+      <div class="row__copy">
+        <h2 class="big" data-reveal>Ads that bring in <span class="grad">customers.</span></h2>
+        <p class="row__p" data-reveal style="--i:1">Google, Facebook and Instagram ads that put you in front of people ready to buy. One flat monthly price, and we never take a cut of your ad spend.</p>
+        <div class="tags" data-reveal style="--i:2"><span>Google Ads</span><span>Facebook &amp; Instagram</span><span>Flat monthly price</span></div>
+      </div>
+      <div class="row__vis" data-reveal="scale"><Visual kind="ads" /></div>
+    </div>
+  </section>
+
+  <!-- GET FOUND -->
+  <section class="row section row--flip">
+    <div class="wrap row__in">
+      <div class="row__copy">
+        <h2 class="big" data-reveal>Get <span class="grad">found.</span></h2>
+        <p class="row__p" data-reveal style="--i:1">Show up first when people search for what you do, on Google Maps and in AI apps like ChatGPT.</p>
+        <div class="tags" data-reveal style="--i:2"><span>SEO</span><span>Google Maps</span><span>AI search</span></div>
+      </div>
+      <div class="row__vis" data-reveal="scale"><Visual kind="found" /></div>
+    </div>
+  </section>
+
+  <!-- NEVER MISS A CUSTOMER -->
+  <PhoneDemo />
+
+  <!-- WEBSITE -->
+  <section class="row section">
+    <div class="wrap row__in">
+      <div class="row__copy">
+        <h2 class="big" data-reveal>A website that <span class="grad">sells.</span></h2>
+        <p class="row__p" data-reveal style="--i:1">Fast, good-looking and built to turn visitors into bookings while you sleep.</p>
+        <div class="tags" data-reveal style="--i:2"><span>Design</span><span>Online booking</span><span>Built-in chat</span></div>
+      </div>
+      <div class="row__vis" data-reveal="scale"><Visual kind="site" /></div>
+    </div>
+  </section>
+
+  <!-- AUTOMATE -->
+  <section class="row section row--flip">
+    <div class="wrap row__in">
+      <div class="row__copy">
+        <h2 class="big" data-reveal>Busywork on <span class="grad">autopilot.</span></h2>
+        <p class="row__p" data-reveal style="--i:1">Follow-ups, reminders, reviews, invoices. If you do it over and over, AI can do it for you.</p>
+        <div class="tags" data-reveal style="--i:2"><span>AI agents</span><span>CRM</span><span>Custom apps</span></div>
+      </div>
+      <div class="row__vis" data-reveal="scale"><Visual kind="build" /></div>
+    </div>
+  </section>
+
+  <!-- WE BUILD ANYTHING -->
+  <section class="anything" aria-labelledby="anything-h">
+    <h2 class="anything__h" id="anything-h" data-reveal>If you can imagine it, <span class="grad">we can build it.</span></h2>
+    <div class="anything__rows" aria-hidden="true">
+      <div class="anything__row" data-drift="-0.5">{[...words1, ...words1].map((w) => <span>{w}</span>)}</div>
+      <div class="anything__row anything__row--b" data-drift="0.5">{[...words2, ...words2].map((w) => <span>{w}</span>)}</div>
+    </div>
+  </section>
+
+  <!-- RESULTS -->
+  <section class="section results">
+    <div class="wrap">
+      <h2 class="big results__h" data-reveal>Real <span class="grad">results.</span></h2>
+      <div class="stats">
+        <div class="stat" data-reveal><b>~$<span data-count="50">50</span></b><p>per lead for a local psychology practice</p></div>
+        <div class="stat" data-reveal style="--i:1"><b>~$<span data-count="50">50</span></b><p>per lead for an electrical contractor</p></div>
+        <div class="stat stat--hl" data-reveal style="--i:2"><b>$<span data-count="100">100</span>K</b><p>a month in renovations for Oak Developments</p></div>
+      </div>
+      <figure class="bigquote" data-reveal>
+        <blockquote>"Before LeadRunner, we were getting a few jobs a year. Now we're closing $100K a month in high-value renovations."</blockquote>
+        <figcaption><img src="/img/client-oak.png" alt="Oak Developments" /><span><b>Chris Gowing</b> · Oak Developments</span></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- TEAM -->
+  <section class="section team">
+    <div class="wrap team__in">
+      <div class="team__copy">
+        <h2 class="big" data-reveal>Real people. <span class="grad">Right here.</span></h2>
+        <p class="row__p" data-reveal style="--i:1">We're an Edmonton team. You talk to the people actually building your stuff, every time.</p>
+        <a class="btn btn--ghost" href="/about/" data-reveal style="--i:2">About us <span class="arr" aria-hidden="true">→</span></a>
+      </div>
+      <div class="team__people">
+        <figure class="person" data-reveal><img src="/img/team-1.webp" alt="Connor de Groot" loading="lazy" /><figcaption><b>Connor de Groot</b><span>CEO &amp; Co-founder</span></figcaption></figure>
+        <figure class="person person--b" data-reveal style="--i:1"><img src="/img/team-2.webp" alt="Jared Beisel" loading="lazy" /><figcaption><b>Jared Beisel</b><span>COO &amp; Co-founder</span></figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <TextCta />
+</Base>
+
+<style>
+  /* hero */
+  .hero { position: relative; min-height: 100svh; display: flex; align-items: center; padding: 120px 0 80px; overflow: hidden; background: radial-gradient(120% 70% at 50% 115%, #0a56b4 0%, #06306e 35%, #020a1c 75%); }
+  .hero__bg { position: absolute; inset: 0; }
+  .hero__bg img { position: absolute; right: -10%; top: 50%; width: 58%; max-width: 1200px; translate: 0 -50%; mask-image: radial-gradient(70% 70% at 55% 50%, #000 40%, transparent 78%); -webkit-mask-image: radial-gradient(70% 70% at 55% 50%, #000 40%, transparent 78%); will-change: transform; }
+  .hero__fade { position: absolute; inset: 0; background: linear-gradient(90deg, #020a1c 0%, rgba(2, 10, 28, 0.8) 35%, rgba(2, 10, 28, 0) 62%); }
+  .hero__in { position: relative; width: 100%; }
+  .hero__copy { max-width: min(820px, 62%); will-change: transform, opacity; }
+  .hero__title { font-size: clamp(54px, 7.6vw, 124px); line-height: 0.92; letter-spacing: -0.055em; font-weight: 800; margin-bottom: 32px; }
+  .hl { display: block; overflow: hidden; padding-bottom: 0.05em; }
+  .hl > span { display: inline-block; }
+  .js .hl > span { transform: translateY(110%); animation: up 1.1s var(--ease) forwards; }
+  .js .hl:nth-child(2) > span { animation-delay: 0.1s; } .js .hl:nth-child(3) > span { animation-delay: 0.2s; }
+  @keyframes up { to { transform: none; } }
+  .hero__lede { font-size: clamp(19px, 1.8vw, 24px); color: var(--muted); max-width: 30ch; line-height: 1.45; margin-bottom: 40px; }
+  .hero__ctas { display: flex; flex-wrap: wrap; gap: 12px; }
+  .js .hero__lede, .js .hero__ctas { opacity: 0; animation: fadeUp 1s var(--ease) forwards; }
+  .js .hero__lede { animation-delay: 0.45s; } .js .hero__ctas { animation-delay: 0.6s; }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: none; } }
+  .hero__chips { position: absolute; inset: 0; pointer-events: none; }
+  .chip { position: absolute; display: flex; align-items: center; gap: 12px; padding: 12px 20px 12px 12px; border-radius: 999px; background: rgba(8, 26, 62, 0.75); border: 1px solid var(--line-2); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); box-shadow: 0 24px 60px -20px rgba(0, 0, 0, 0.6); font-size: 16px; white-space: nowrap; }
+  .chip__ic { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: rgba(30, 155, 255, 0.22); color: var(--cyan); font-size: 18px; }
+  .chip__ic--red { background: rgba(229, 72, 77, 0.22); color: #ff8a8d; }
+  .chip__ic--ok { background: var(--grad); color: #021029; font-weight: 800; }
+  .js .chip { opacity: 0; animation: fadeUp 1s var(--ease) forwards; }
+  .chip--a { top: 20%; right: 12%; animation-delay: 0.9s !important; }
+  .chip--b { top: 52%; right: 3%; animation-delay: 1.6s !important; }
+  .chip--c { bottom: 16%; right: 22%; animation-delay: 2.3s !important; }
+  @media (max-width: 960px) {
+    .hero__copy { max-width: none; }
+    .hero { align-items: flex-start; padding: 108px 0 340px; min-height: auto; }
+    .hero__bg img { width: 140%; right: -35%; top: auto; bottom: -30px; translate: 0 0; mask-image: radial-gradient(60% 60% at 50% 55%, #000 35%, transparent 75%); -webkit-mask-image: radial-gradient(60% 60% at 50% 55%, #000 35%, transparent 75%); }
+    .hero__fade { background: linear-gradient(180deg, #020a1c 0%, rgba(2, 10, 28, 0.88) 50%, rgba(2, 10, 28, 0) 78%); }
+    .chip--a { top: auto; bottom: 230px; right: auto; left: 5%; }
+    .chip--b { top: auto; bottom: 150px; right: 5%; }
+    .chip--c { bottom: 70px; right: auto; left: 18%; }
+  }
+
+  /* feature rows */
+  .big { font-size: clamp(52px, 8vw, 124px); line-height: 0.92; letter-spacing: -0.055em; font-weight: 800; }
+  .row__in { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: clamp(32px, 6vw, 90px); align-items: center; }
+  .row--flip .row__vis { order: -1; }
+  .row__p { font-size: clamp(19px, 1.7vw, 23px); line-height: 1.45; color: var(--muted); max-width: 26ch; margin: 28px 0; }
+  .tags { display: flex; flex-wrap: wrap; gap: 8px; }
+  .tags span { padding: 10px 18px; border-radius: 999px; border: 1px solid var(--line-2); background: rgba(30, 155, 255, 0.08); font-weight: 700; font-size: 15px; }
+  .row__vis { height: min(560px, 70svh); }
+  @media (max-width: 900px) { .row__in { grid-template-columns: 1fr; } .row--flip .row__vis { order: 0; } .row__vis { height: 440px; } }
+
+  /* anything */
+  .anything { position: relative; padding: clamp(100px, 12vw, 180px) 0; overflow: hidden; background: linear-gradient(180deg, #020a1c, #06235a 50%, #020a1c); }
+  .anything__h { text-align: center; font-size: clamp(40px, 6vw, 92px); line-height: 0.98; letter-spacing: -0.05em; font-weight: 800; max-width: 14ch; margin: 0 auto clamp(48px, 6vw, 80px); padding: 0 var(--pad); }
+  .anything__rows { display: grid; gap: 18px; }
+  .anything__row { display: flex; gap: 18px; width: max-content; will-change: transform; }
+  .anything__row span { font-size: clamp(36px, 6vw, 88px); font-weight: 800; letter-spacing: -0.04em; padding: 10px 36px; border-radius: 999px; border: 2px solid rgba(126, 224, 247, 0.4); color: transparent; -webkit-text-stroke: 1.5px rgba(214, 236, 255, 0.85); white-space: nowrap; }
+  .anything__row span:nth-child(3n + 1) { background: var(--grad); -webkit-text-stroke: 0; color: #021029; border-color: transparent; }
+  .anything__row--b { margin-left: -40vw; }
+
+  /* results */
+  .results__h { margin-bottom: clamp(40px, 5vw, 64px); }
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .stat { padding: 36px; border-radius: 32px; background: linear-gradient(180deg, rgba(14, 38, 84, 0.7), rgba(6, 20, 49, 0.7)); border: 1px solid var(--line); }
+  .stat b { display: block; font-size: clamp(72px, 8vw, 128px); line-height: 0.9; letter-spacing: -0.06em; font-weight: 800; font-variant-numeric: tabular-nums; }
+  .stat p { margin-top: 16px; color: var(--muted); font-size: 18px; max-width: 22ch; }
+  .stat--hl { background: linear-gradient(140deg, #1e9bff, #0a56b4 75%); border-color: transparent; }
+  .stat--hl p { color: rgba(255, 255, 255, 0.85); }
+  .bigquote { margin: clamp(48px, 6vw, 88px) 0 0; }
+  .bigquote blockquote { margin: 0; font-size: clamp(28px, 3.6vw, 54px); line-height: 1.12; letter-spacing: -0.035em; font-weight: 750; max-width: 24ch; }
+  .bigquote figcaption { display: flex; align-items: center; gap: 18px; margin-top: 28px; color: var(--muted); font-size: 17px; }
+  .bigquote figcaption img { height: 48px; width: auto; }
+  .bigquote b { color: var(--text); }
+  @media (max-width: 900px) { .stats { grid-template-columns: 1fr; } }
+
+  /* team */
+  .team__in { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 6vw, 90px); align-items: center; }
+  .team__people { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .person { margin: 0; border-radius: 28px; overflow: hidden; background: #061535; border: 1px solid var(--line); }
+  .person--b { transform: translateY(48px); }
+  .js .person--b[data-reveal].is-in { transform: translateY(48px); }
+  .person img { aspect-ratio: 4 / 5; object-fit: cover; width: 100%; }
+  .person figcaption { padding: 18px 20px 22px; }
+  .person b { display: block; font-size: 19px; letter-spacing: -0.02em; }
+  .person span { color: var(--cyan); font-size: 14px; font-weight: 700; }
+  @media (max-width: 900px) { .team__in { grid-template-columns: 1fr; } .person--b, .js .person--b[data-reveal].is-in { transform: translateY(32px); } .team__people { padding-bottom: 32px; } }
+</style>
