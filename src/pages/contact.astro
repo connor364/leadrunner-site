@@ -1,6 +1,5 @@
 ---
 import Base from '../layouts/Base.astro';
-const options = ['More customers', 'Never miss a call', 'A new website', 'Automate my business', 'Something custom', 'Not sure yet'];
 ---
 <Base title="Contact | LeadRunner Digital" description="Book a free strategy call with LeadRunner, or call, text or email the team in Edmonton." page="contact">
   <section class="chero">
@@ -18,39 +17,31 @@ const options = ['More customers', 'Never miss a call', 'A new website', 'Automa
         <p class="hours" data-reveal style="--i:6">Monday to Friday, 9am to 5pm · Edmonton, Alberta</p>
       </div>
 
-      <form class="form card" data-reveal="scale" id="contact-form" novalidate>
+      <div class="form card" data-reveal="scale" id="contact-form">
         <h2 class="h3">Book your free call</h2>
         <p class="form__sub">A few details and we'll reach out to set up a time.</p>
-        <div class="row">
-          <label>Name<input id="f-name" name="name" autocomplete="name" required /></label>
-          <label>Business<input id="f-biz" name="business" autocomplete="organization" /></label>
-        </div>
-        <div class="row">
-          <label>Email<input id="f-email" name="email" type="email" autocomplete="email" required /></label>
-          <label>Phone<input id="f-phone" name="phone" type="tel" autocomplete="tel" /></label>
-        </div>
-        <fieldset>
-          <legend>What can we help with?</legend>
-          <div class="chips">
-            {options.map((o, i) => <label class="chipbox"><input type="checkbox" name="interest" value={o} id={`f-int-${i}`} /><span>{o}</span></label>)}
-          </div>
-        </fieldset>
-        <label>Anything else?<textarea id="f-msg" name="message" rows="4"></textarea></label>
-        <button class="btn btn--primary" type="submit">Request my call <span class="arr" aria-hidden="true">→</span></button>
-        <p class="form__note" role="status" aria-live="polite"></p>
-      </form>
+        <iframe
+          src="https://api.leadconnectorhq.com/widget/form/vaWfF2UddpsL5TsWlsw0"
+          class="ghl"
+          id="inline-vaWfF2UddpsL5TsWlsw0"
+          data-layout="{'id':'INLINE'}"
+          data-trigger-type="alwaysShow"
+          data-trigger-value=""
+          data-activation-type="alwaysActivated"
+          data-activation-value=""
+          data-deactivation-type="neverDeactivate"
+          data-deactivation-value=""
+          data-form-name="LR Lead Form"
+          data-height="860"
+          data-layout-iframe-id="inline-vaWfF2UddpsL5TsWlsw0"
+          data-form-id="vaWfF2UddpsL5TsWlsw0"
+          title="Book your free call"
+          loading="lazy"
+        ></iframe>
+      </div>
     </div>
   </section>
-  <script>
-    // Placeholder until the form is connected to GoHighLevel at launch.
-    const form = document.getElementById('contact-form') as HTMLFormElement | null;
-    form?.addEventListener('submit', (e) => {
-      e.preventDefault();
-      const note = form.querySelector('.form__note') as HTMLElement;
-      if (!form.checkValidity()) { note.textContent = 'Please add your name and a valid email.'; return; }
-      note.textContent = 'This preview form isn\'t connected yet. Please call, text or email us for now.';
-    });
-  </script>
+  <script is:inline src="https://link.msgsndr.com/js/form_embed.js" defer></script>
 </Base>
 
 <style>
@@ -67,7 +58,7 @@ const options = ['More customers', 'Never miss a call', 'A new website', 'Automa
   .way .arr { margin-left: auto; color: var(--cyan); transition: transform 0.3s var(--ease); }
   .way:hover .arr { transform: translateX(4px); }
   .hours { margin-top: 22px; color: var(--faint); font-size: 15px; }
-  .form { padding: clamp(28px, 4vw, 44px); display: grid; gap: 18px; position: sticky; top: 110px; background: linear-gradient(180deg, rgba(14, 38, 84, 0.85), rgba(6, 20, 49, 0.85)); backdrop-filter: blur(12px); }
+  .form { padding: clamp(28px, 4vw, 44px); display: grid; gap: 18px; background: linear-gradient(180deg, rgba(14, 38, 84, 0.85), rgba(6, 20, 49, 0.85)); backdrop-filter: blur(12px); }
   .form__sub { color: var(--muted); font-size: 15.5px; margin-top: -6px; }
   .row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
   label { display: grid; gap: 8px; font-size: 14px; font-weight: 700; color: #cfe0ff; }
@@ -82,7 +73,7 @@ const options = ['More customers', 'Never miss a call', 'A new website', 'Automa
   .chipbox span { padding: 10px 16px; border-radius: 999px; border: 1px solid var(--line-2); font-size: 14px; font-weight: 600; color: var(--muted); transition: all 0.2s; }
   .chipbox input:checked + span { background: var(--grad); color: #021029; border-color: transparent; }
   .chipbox input:focus-visible + span { outline: 2px solid var(--cyan); outline-offset: 2px; }
-  .form .btn { justify-self: start; margin-top: 6px; }
+  .ghl { width: 100%; min-height: 860px; border: none; border-radius: 14px; display: block; }
   .form__note { color: var(--cyan); font-size: 14.5px; min-height: 1.4em; }
   @media (max-width: 900px) { .chero__grid { grid-template-columns: 1fr; } .form { position: relative; top: 0; } .row { grid-template-columns: 1fr; } }
 </style>
