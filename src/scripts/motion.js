@@ -229,7 +229,12 @@ export function startDemo() {
   const tick = () => {
     const vh = innerHeight;
     let best = 0;
-    steps.forEach((s, i) => { if (s.getBoundingClientRect().top < vh * 0.55) best = i; });
+    // a step takes over only once its heading reaches the middle of the screen,
+    // so the phone stays on the search screen until the reader is actually there
+    steps.forEach((s, i) => {
+      const h = s.querySelector('h3') || s;
+      if (i > 0 && h.getBoundingClientRect().top < vh * 0.5) best = i;
+    });
     setStep(best);
     if (bar) {
       const r = demo.getBoundingClientRect();

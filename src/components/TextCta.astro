@@ -11,10 +11,10 @@ const qr = await QRCode.toString(`sms:${NUMBER}`, { type: 'svg', margin: 0, colo
       <div class="glow glow--blue" style="width:700px;height:700px;left:-200px;top:-300px"></div>
       <div class="tcta__copy">
         <h2 class="tcta__h" id="tcta-h" data-reveal>Text us. <span class="grad">See it work.</span></h2>
-        <p class="tcta__p" data-reveal style="--i:1">Send us a text and our AI assistant replies in seconds, the same way it would for your customers. Ask it anything, or book a call with us.</p>
+        <p class="tcta__p" data-reveal style="--i:1">Send us a text and our AI assistant replies in seconds, the same way it would for your customers. Ask it anything, and Connor or Jared will jump in to set up a call.</p>
         <div class="tcta__ctas" data-reveal style="--i:2">
           <a class="btn btn--primary btn--lg" href={`sms:${NUMBER}`}>Text {PRETTY} <span class="arr" aria-hidden="true">→</span></a>
-          <a class="btn btn--ghost btn--lg" href="/contact/">Book a call</a>
+          <a class="btn btn--ghost btn--lg" href="/contact/#contact-form" data-book>Book a call</a>
         </div>
         <div class="tcta__qr" data-reveal style="--i:3">
           <div class="tcta__qrimg" set:html={qr} aria-hidden="true"></div>
@@ -28,8 +28,8 @@ const qr = await QRCode.toString(`sms:${NUMBER}`, { type: 'svg', margin: 0, colo
             <span class="tm tm--in t1">Hey, what do you guys do?</span>
             <span class="tm tm--out t2">Hi! 👋 We help businesses get more customers with ads, websites and AI that answers every lead. What kind of business do you run?</span>
             <span class="tm tm--in t3">I own a roofing company</span>
-            <span class="tm tm--out t4">Love it. Want to book a quick 15-min call with Connor or Jared this week?</span>
-            <span class="tm tm--book t5"><b>✓ Call booked</b> Wednesday · 2:00 PM</span>
+            <span class="tm tm--out t4">Love it. Want a quick 15-min call with Connor or Jared to see what would help?</span>
+            <span class="tm tm--book t5"><b>✓ Passed to Connor</b> He'll text you to pick a time</span>
           </div>
         </div>
         <p class="tp__tag">Example</p>

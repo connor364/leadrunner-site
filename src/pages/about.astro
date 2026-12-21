@@ -17,7 +17,7 @@ const team = [
       </div>
       <div class="ahero__mascot" aria-hidden="true">
         <div class="mascot__ring"></div>
-        <img src="/img/mascot.png" alt="" data-parallax="-0.1" />
+        <img src="/img/mascot-run.webp" alt="" width="1000" height="756" data-parallax="-0.1" />
       </div>
     </div>
   </section>
@@ -45,12 +45,12 @@ const team = [
   .ahero__in { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 40px; align-items: center; }
   .ahero__title { font-size: clamp(58px, 9vw, 140px); line-height: 0.9; letter-spacing: -0.055em; font-weight: 800; }
   .ahero__p { font-size: clamp(19px, 1.8vw, 24px); color: var(--muted); max-width: 34ch; margin-top: 30px; line-height: 1.45; }
-  .ahero__mascot { position: relative; aspect-ratio: 1; display: grid; place-items: center; }
+  .ahero__mascot { position: relative; aspect-ratio: 1; display: grid; place-items: center; width: min(480px, 100%); justify-self: center; }
   .mascot__ring { position: absolute; inset: 6%; border-radius: 50%; background: radial-gradient(circle at 50% 40%, rgba(126, 224, 247, 0.35), rgba(30, 155, 255, 0.1) 50%, transparent 70%); border: 1px solid var(--line-2); }
   .mascot__ring::after { content: ''; position: absolute; inset: -8%; border-radius: 50%; border: 1px dashed rgba(126, 224, 247, 0.3); animation: spin 40s linear infinite; }
   @keyframes spin { to { transform: rotate(360deg); } }
-  .ahero__mascot img { position: relative; width: 80%; filter: drop-shadow(0 30px 60px rgba(0, 0, 0, 0.5)); }
-  @media (max-width: 900px) { .ahero__in { grid-template-columns: 1fr; } .ahero__mascot { max-width: 340px; margin: 0 auto; } }
+  .ahero__mascot img { position: relative; width: 108%; max-width: none; height: auto; filter: drop-shadow(0 0 1.5px rgba(200, 230, 255, 0.55)) drop-shadow(0 0 40px rgba(126, 224, 247, 0.25)) drop-shadow(0 30px 50px rgba(0, 0, 0, 0.5)); }
+  @media (max-width: 900px) { .ahero__in { grid-template-columns: 1fr; } .ahero__mascot { max-width: 320px; margin: 0 auto; } }
   .big { font-size: clamp(52px, 7.4vw, 116px); line-height: 0.92; letter-spacing: -0.055em; font-weight: 800; margin-bottom: clamp(40px, 5vw, 64px); }
   .team__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 420px)); gap: 20px; }
   .member { border-radius: 32px; overflow: hidden; background: linear-gradient(180deg, #0b2452, #061535); border: 1px solid var(--line); }

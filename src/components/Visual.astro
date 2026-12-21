@@ -38,14 +38,32 @@ const tiles = ['CRM', 'AI agent', 'Booking', 'Invoices', 'Reviews', 'Dashboards'
   )}
   {kind === 'site' && (
     <div class="site">
-      <div class="site__bar"><i></i><i></i><i></i><span>yourbusiness.ca</span></div>
-      <div class="site__body">
-        <div class="site__nav"><span class="site__logo"></span><span></span><span></span><span></span></div>
-        <div class="site__h1"></div><div class="site__h2"></div>
-        <div class="site__btn">Book now</div>
-        <div class="site__cards"><span></span><span></span><span></span></div>
-        <div class="site__cursor"></div>
+      <div class="site__win">
+        <div class="site__bar"><i></i><i></i><i></i><span><em>🔒</em>northlineplumbing.ca</span></div>
+        <div class="site__body">
+          <div class="site__glow"></div>
+          <div class="site__nav"><b class="site__logo"><span>N</span>Northline</b><span>Services</span><span>Reviews</span><span>About</span><em>Book online</em></div>
+          <div class="site__hero">
+            <small>Edmonton · Open 7 days</small>
+            <strong>Plumbing done right, <i>the same day.</i></strong>
+            <div class="site__ctas"><em>Book online</em><span>Call us</span></div>
+            <div class="site__stars">★★★★★ <span>Loved by local homeowners</span></div>
+          </div>
+          <div class="site__cards">
+            <span><i>💧</i>Leaks</span><span><i>🔥</i>Furnaces</span><span><i>🚿</i>Drains</span>
+          </div>
+        </div>
       </div>
+      <div class="site__book">
+        <b>Pick a time</b>
+        <small>Thursday</small>
+        <div class="site__slots"><span>9:00</span><span class="pick">10:30</span><span>1:00</span><span>3:30</span></div>
+        <em>Confirm booking</em>
+      </div>
+      <div class="site__mob">
+        <div class="site__mob-in"><b class="site__logo"><span>N</span></b><strong>Plumbing done right.</strong><em>Book online</em><i></i><i></i></div>
+      </div>
+      <div class="site__cursor"></div>
       <div class="site__toast"><b>New booking</b><small>from your website · just now</small></div>
     </div>
   )}
@@ -116,25 +134,47 @@ const tiles = ['CRM', 'AI agent', 'Booking', 'Invoices', 'Reviews', 'Dashboards'
   @keyframes pop { 0% { opacity: 0; transform: translateY(14px) scale(0.96); } 6%, 85% { opacity: 1; transform: none; } 95%, 100% { opacity: 0; transform: translateY(-6px); } }
 
   /* site */
-  .site { position: relative; width: min(520px, 90%); border-radius: 18px; overflow: visible; }
-  .site__bar { display: flex; align-items: center; gap: 6px; height: 34px; padding: 0 14px; background: #0e1c3b; border-radius: 16px 16px 0 0; border: 1px solid var(--line-2); border-bottom: 0; }
-  .site__bar i { width: 10px; height: 10px; border-radius: 50%; background: rgba(255, 255, 255, 0.2); }
-  .site__bar span { margin-left: 12px; font-size: 12px; color: var(--faint); padding: 3px 12px; border-radius: 8px; background: rgba(255, 255, 255, 0.06); }
-  .site__body { position: relative; padding: 22px 24px 26px; background: linear-gradient(160deg, #f5f8ff, #dde8ff); border-radius: 0 0 16px 16px; display: grid; gap: 12px; box-shadow: 0 40px 80px -30px rgba(0, 0, 0, 0.8); }
-  .site__nav { display: flex; gap: 10px; align-items: center; margin-bottom: 10px; }
-  .site__nav span { height: 8px; width: 40px; border-radius: 4px; background: #c4d2ee; }
-  .site__nav .site__logo { width: 70px; height: 14px; background: #0a56b4; margin-right: auto; }
-  .site__h1 { height: 26px; width: 80%; border-radius: 8px; background: #0b1b3d; }
-  .site__h2 { height: 26px; width: 55%; border-radius: 8px; background: linear-gradient(90deg, #1e9bff, #7ee0f7); }
-  .site__btn { justify-self: start; margin-top: 8px; padding: 12px 22px; border-radius: 999px; background: #0a56b4; color: #fff; font-weight: 800; font-size: 14px; animation: press 6s infinite; }
-  @keyframes press { 0%, 45% { transform: scale(1); } 50% { transform: scale(0.92); box-shadow: 0 0 0 0 rgba(30, 155, 255, 0.6); } 60% { transform: scale(1); box-shadow: 0 0 0 18px rgba(30, 155, 255, 0); } }
-  .site__cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 10px; }
-  .site__cards span { height: 64px; border-radius: 12px; background: #fff; box-shadow: 0 6px 16px -8px rgba(10, 40, 100, 0.35); }
-  .site__cursor { position: absolute; width: 20px; height: 20px; left: 70%; top: 85%; background: #021029; clip-path: polygon(0 0, 0 100%, 30% 72%, 52% 100%, 66% 92%, 45% 66%, 82% 66%); animation: cursor 6s var(--ease) infinite; }
-  @keyframes cursor { 0% { left: 75%; top: 90%; } 40%, 55% { left: 18%; top: 48%; } 100% { left: 75%; top: 90%; } }
-  .site__toast { position: absolute; right: -16px; top: 40px; padding: 14px 18px; border-radius: 16px; background: rgba(4, 16, 43, 0.92); border: 1px solid var(--cyan); display: grid; box-shadow: 0 20px 50px -10px rgba(0, 0, 0, 0.6); animation: toast 6s var(--ease) infinite; }
-  .site__toast b { color: var(--cyan); font-size: 15px; } .site__toast small { color: var(--muted); font-size: 12px; }
-  @keyframes toast { 0%, 55% { opacity: 0; transform: translateY(10px) scale(0.95); } 62%, 92% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+  .vis--site { container-type: inline-size; }
+  .site { position: relative; width: min(560px, 96%); margin-inline: auto; font-size: clamp(7px, 2.35cqw, 13.5px); padding: 0 0 3.4em 0; }
+  .site__win { position: relative; border-radius: 1.3em; overflow: hidden; border: 1px solid rgba(160, 200, 255, 0.22); box-shadow: 0 50px 100px -30px rgba(0, 0, 0, 0.85), 0 0 120px -30px rgba(30, 155, 255, 0.55); transform: perspective(1400px) rotateY(-7deg) rotateX(3deg); transform-origin: 30% 50%; }
+  .site__bar { display: flex; align-items: center; gap: 0.45em; height: 2.6em; padding: 0 1em; background: #0c1730; }
+  .site__bar i { width: 0.75em; height: 0.75em; border-radius: 50%; background: #ff6b6b; } .site__bar i:nth-child(2) { background: #f4c14a; } .site__bar i:nth-child(3) { background: #4fd18b; }
+  .site__bar span { margin-left: 1em; font-size: 0.85em; color: var(--muted); padding: 0.3em 1em; border-radius: 0.6em; background: rgba(255, 255, 255, 0.06); } .site__bar em { font-style: normal; margin-right: 0.4em; font-size: 0.85em; }
+  .site__body { position: relative; overflow: hidden; padding: 1.4em 1.8em 1.8em; color: #fff; background: radial-gradient(60% 80% at 85% 20%, rgba(244, 164, 98, 0.55), transparent 60%), radial-gradient(70% 90% at 95% 90%, rgba(30, 155, 255, 0.5), transparent 65%), linear-gradient(160deg, #0b1f45, #06122b); }
+  .site__glow { position: absolute; right: -8%; top: 18%; width: 46%; aspect-ratio: 1; border-radius: 50%; background: conic-gradient(from 200deg, #f4a462, #ffd6a8, #7ee0f7, #1e9bff, #f4a462); filter: blur(2px); opacity: 0.9; mask-image: radial-gradient(circle, #000 55%, transparent 72%); -webkit-mask-image: radial-gradient(circle, #000 55%, transparent 72%); animation: spin 18s linear infinite; }
+  .site__nav { position: relative; display: flex; align-items: center; gap: 1.3em; font-size: 0.9em; margin-bottom: 2.2em; }
+  .site__nav span { color: rgba(255, 255, 255, 0.7); }
+  .site__logo { display: inline-flex; align-items: center; gap: 0.45em; margin-right: auto; font-weight: 800; letter-spacing: -0.02em; font-size: 1.1em; }
+  .site__logo span { width: 1.6em; height: 1.6em; border-radius: 0.5em; display: grid; place-items: center; background: linear-gradient(135deg, #f4a462, #ff7a59); color: #1a0d05; font-size: 0.85em; }
+  .site__nav em, .site__ctas em, .site__mob em { font-style: normal; font-weight: 800; padding: 0.55em 1.1em; border-radius: 999px; background: linear-gradient(135deg, #f4a462, #ff7a59); color: #1a0d05; }
+  .site__hero { position: relative; max-width: 62%; display: grid; gap: 0.7em; }
+  .site__hero small { font-size: 0.78em; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: #ffd6a8; }
+  .site__hero strong { font-size: 2.5em; line-height: 0.98; letter-spacing: -0.045em; font-weight: 800; }
+  .site__hero strong i { font-style: normal; background: linear-gradient(92deg, #ffd6a8, #f4a462); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .site__ctas { display: flex; gap: 0.6em; align-items: center; margin-top: 0.4em; font-size: 0.95em; }
+  .site__ctas span { padding: 0.55em 1.1em; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.3); }
+  .site__stars { font-size: 0.85em; color: #ffc94d; } .site__stars span { color: rgba(255, 255, 255, 0.7); margin-left: 0.3em; }
+  .site__cards { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.7em; margin-top: 1.8em; max-width: 66%; }
+  .site__cards span { display: grid; gap: 0.3em; padding: 0.8em; border-radius: 0.9em; background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.14); backdrop-filter: blur(6px); font-weight: 700; font-size: 0.9em; }
+  .site__cards i { font-style: normal; font-size: 1.3em; }
+  .site__book { position: absolute; right: -2%; bottom: 0; width: 38%; padding: 1em; border-radius: 1.1em; background: #fff; color: #0b1b3d; display: grid; gap: 0.5em; box-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.7); z-index: 3; }
+  .site__book b { font-size: 1.05em; } .site__book small { color: #5f6b85; font-size: 0.8em; margin-top: -0.4em; }
+  .site__slots { display: grid; grid-template-columns: 1fr 1fr; gap: 0.4em; }
+  .site__slots span { text-align: center; padding: 0.45em 0; border-radius: 0.6em; border: 1px solid #d7e0f2; font-weight: 700; font-size: 0.85em; }
+  .site__slots .pick { animation: pick 7s infinite; }
+  @keyframes pick { 0%, 38% { background: #fff; color: #0b1b3d; border-color: #d7e0f2; } 42%, 96% { background: #0a56b4; color: #fff; border-color: #0a56b4; } }
+  .site__book em { font-style: normal; text-align: center; font-weight: 800; font-size: 0.9em; padding: 0.6em; border-radius: 0.7em; background: #0b1b3d; color: #fff; animation: press 7s infinite; }
+  @keyframes press { 0%, 52% { transform: scale(1); } 56% { transform: scale(0.94); box-shadow: 0 0 0 0 rgba(30, 155, 255, 0.6); } 64% { transform: scale(1); box-shadow: 0 0 0 1.2em rgba(30, 155, 255, 0); } }
+  .site__mob { position: absolute; left: -5%; bottom: -2.2em; width: 17.5%; aspect-ratio: 9 / 18; padding: 0.35em; border-radius: 1.6em; background: linear-gradient(160deg, #2b3f66, #0b1530); box-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(160, 200, 255, 0.2); z-index: 2; }
+  .site__mob-in { height: 100%; border-radius: 1.3em; padding: 1.1em 0.7em; display: flex; flex-direction: column; gap: 0.55em; color: #fff; background: radial-gradient(90% 60% at 80% 10%, rgba(244, 164, 98, 0.6), transparent 70%), linear-gradient(170deg, #0b1f45, #06122b); }
+  .site__mob-in .site__logo { font-size: 0.8em; margin: 0; } .site__mob-in strong { font-size: 1em; line-height: 1.05; letter-spacing: -0.03em; } .site__mob-in em { font-size: 0.7em; text-align: center; padding: 0.5em; }
+  .site__mob-in i { display: block; height: 2.4em; border-radius: 0.6em; background: rgba(255, 255, 255, 0.1); }
+  .site__cursor { position: absolute; width: 1.5em; height: 1.5em; background: #fff; filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.6)); clip-path: polygon(0 0, 0 100%, 30% 72%, 52% 100%, 66% 92%, 45% 66%, 82% 66%); z-index: 5; animation: cursor 7s var(--ease) infinite; }
+  @keyframes cursor { 0% { left: 40%; top: 40%; } 34%, 44% { left: 86%; top: 74%; } 52%, 60% { left: 80%; top: 90%; } 100% { left: 40%; top: 40%; } }
+  .site__toast { position: absolute; right: -2%; top: -1.6em; padding: 0.9em 1.2em; border-radius: 1em; background: rgba(4, 16, 43, 0.94); border: 1px solid var(--cyan); display: grid; box-shadow: 0 20px 50px -10px rgba(0, 0, 0, 0.6); z-index: 6; animation: toast 7s var(--ease) infinite; }
+  .site__toast b { color: var(--cyan); font-size: 1.1em; } .site__toast small { color: var(--muted); font-size: 0.85em; }
+  @keyframes toast { 0%, 60% { opacity: 0; transform: translateY(0.8em) scale(0.95); } 66%, 94% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) { .site__glow, .site__cursor, .site__toast, .site__book em, .site__slots .pick { animation: none; } }
 
   /* build */
   .build { position: relative; width: min(460px, 92%); aspect-ratio: 1; }
@@ -146,5 +186,5 @@ const tiles = ['CRM', 'AI agent', 'Booking', 'Invoices', 'Reviews', 'Dashboards'
   .build__tile { position: absolute; left: 50%; top: 50%; transform: rotate(var(--a)) translate(clamp(130px, 18vw, 190px)) rotate(calc(var(--a) * -1)); z-index: 3; }
   .build__tile span { display: block; translate: -50% -50%; padding: 10px 16px; border-radius: 999px; background: rgba(4, 16, 43, 0.9); border: 1px solid var(--line-2); font-weight: 700; font-size: 14px; white-space: nowrap; animation: lit 4s var(--d) infinite; }
   @keyframes lit { 0%, 20%, 100% { border-color: var(--line-2); box-shadow: none; } 8% { border-color: var(--cyan); box-shadow: 0 0 30px -4px rgba(126, 224, 247, 0.8); color: var(--cyan); } }
-  @media (max-width: 600px) { .build__tile { transform: rotate(var(--a)) translate(128px) rotate(calc(var(--a) * -1)); } .build__tile span { font-size: 12px; padding: 7px 11px; } .site__toast { right: 0; } }
+  @media (max-width: 600px) { .build__tile { transform: rotate(var(--a)) translate(128px) rotate(calc(var(--a) * -1)); } .build__tile span { font-size: 12px; padding: 7px 11px; } }
 </style>

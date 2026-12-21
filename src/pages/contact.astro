@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 ---
-<Base title="Contact | LeadRunner Digital" description="Book a free strategy call with LeadRunner, or call, text or email the team in Edmonton." page="contact">
+<Base title="Contact | LeadRunner Digital" description="Book a free strategy call with LeadRunner, or text or email the team in Edmonton." page="contact">
   <section class="chero">
     <div class="glow glow--blue" style="width:900px;height:800px;right:-300px;top:-200px"></div>
     <div class="wrap chero__grid">
@@ -11,19 +11,18 @@ import Base from '../layouts/Base.astro';
         <p class="lede" data-reveal style="--i:2">Book a free 15-minute call. Tell us about your business and we'll tell you what will actually help. No pressure, no jargon.</p>
         <div class="ways">
           <a class="way way--hl card" href="sms:+15872074956" data-reveal style="--i:3"><span class="way__ic">✉</span><span><small>Fastest: text us, our AI replies instantly</small><b>587-207-4956</b></span><span class="arr" aria-hidden="true">→</span></a>
-          <a class="way card" href="tel:+15872074956" data-reveal style="--i:4"><span class="way__ic">✆</span><span><small>Call</small><b>+1 587-207-4956</b></span><span class="arr" aria-hidden="true">→</span></a>
-          <a class="way card" href="mailto:jared@leadrunner.ca" data-reveal style="--i:5"><span class="way__ic">@</span><span><small>Email</small><b>jared@leadrunner.ca</b></span><span class="arr" aria-hidden="true">→</span></a>
+          <a class="way card" href="mailto:jared@leadrunner.ca" data-reveal style="--i:4"><span class="way__ic">@</span><span><small>Email Jared</small><b>jared@leadrunner.ca</b></span><span class="arr" aria-hidden="true">→</span></a>
         </div>
         <p class="hours" data-reveal style="--i:6">Monday to Friday, 9am to 5pm · Edmonton, Alberta</p>
       </div>
 
       <div class="form card" data-reveal="scale" id="contact-form">
         <h2 class="h3">Book your free call</h2>
-        <p class="form__sub">A few details and we'll reach out to set up a time.</p>
+        <p class="form__sub">Leave your name and number. Connor or Jared will text you to find a time that works.</p>
         <iframe
-          src="https://api.leadconnectorhq.com/widget/form/vaWfF2UddpsL5TsWlsw0"
+          src="https://api.leadconnectorhq.com/widget/form/EmCTb97TaFSvqOXFPOfU"
           class="ghl"
-          id="inline-vaWfF2UddpsL5TsWlsw0"
+          id="inline-EmCTb97TaFSvqOXFPOfU"
           data-layout="{'id':'INLINE'}"
           data-trigger-type="alwaysShow"
           data-trigger-value=""
@@ -31,17 +30,16 @@ import Base from '../layouts/Base.astro';
           data-activation-value=""
           data-deactivation-type="neverDeactivate"
           data-deactivation-value=""
-          data-form-name="LR Lead Form"
-          data-height="860"
-          data-layout-iframe-id="inline-vaWfF2UddpsL5TsWlsw0"
-          data-form-id="vaWfF2UddpsL5TsWlsw0"
-          title="Book your free call"
+          data-form-name="LR Website Quick Form"
+          data-height="520"
+          data-layout-iframe-id="inline-EmCTb97TaFSvqOXFPOfU"
+          data-form-id="EmCTb97TaFSvqOXFPOfU"
+          title="Book a free call"
           loading="lazy"
         ></iframe>
       </div>
     </div>
   </section>
-  <script is:inline src="https://link.msgsndr.com/js/form_embed.js" defer></script>
 </Base>
 
 <style>
@@ -73,7 +71,7 @@ import Base from '../layouts/Base.astro';
   .chipbox span { padding: 10px 16px; border-radius: 999px; border: 1px solid var(--line-2); font-size: 14px; font-weight: 600; color: var(--muted); transition: all 0.2s; }
   .chipbox input:checked + span { background: var(--grad); color: #021029; border-color: transparent; }
   .chipbox input:focus-visible + span { outline: 2px solid var(--cyan); outline-offset: 2px; }
-  .ghl { width: 100%; min-height: 860px; border: none; border-radius: 14px; display: block; }
+  .ghl { width: 100%; min-height: 520px; border: none; border-radius: 14px; display: block; }
   .form__note { color: var(--cyan); font-size: 14.5px; min-height: 1.4em; }
   @media (max-width: 900px) { .chero__grid { grid-template-columns: 1fr; } .form { position: relative; top: 0; } .row { grid-template-columns: 1fr; } }
 </style>

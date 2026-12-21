@@ -77,6 +77,33 @@ const year = 2026;
     </div>
   </footer>
 
+  <dialog class="book" id="book" aria-labelledby="book-title" data-lenis-prevent>
+    <div class="book__card">
+      <button class="book__x" type="button" aria-label="Close" data-book-close>×</button>
+      <h2 class="book__title" id="book-title">Book a free call</h2>
+      <p class="book__sub">Leave your name and number. Connor or Jared will text you to find a time that works.</p>
+      <iframe
+          src="https://api.leadconnectorhq.com/widget/form/EmCTb97TaFSvqOXFPOfU"
+          class="ghl"
+          id="popup-EmCTb97TaFSvqOXFPOfU"
+          data-layout="{'id':'INLINE'}"
+          data-trigger-type="alwaysShow"
+          data-trigger-value=""
+          data-activation-type="alwaysActivated"
+          data-activation-value=""
+          data-deactivation-type="neverDeactivate"
+          data-deactivation-value=""
+          data-form-name="LR Website Quick Form"
+          data-height="520"
+          data-layout-iframe-id="popup-EmCTb97TaFSvqOXFPOfU"
+          data-form-id="EmCTb97TaFSvqOXFPOfU"
+          title="Book a free call"
+          loading="lazy"
+        ></iframe>
+      <p class="book__alt">In a hurry? <a href="sms:+15872074956">Text us now</a></p>
+    </div>
+  </dialog>
+  <script is:inline src="https://link.msgsndr.com/js/form_embed.js" defer></script>
   <script>
     import { startMotion, startDemo } from '../scripts/motion.js';
     startMotion();
@@ -88,6 +115,13 @@ const year = 2026;
       btn.setAttribute('aria-expanded', String(!open));
       menu.hidden = open;
       document.querySelector('.nav')?.classList.toggle('is-open', !open);
+    });
+    // "Book a call" opens the short form in a popup instead of leaving the page
+    const book = document.getElementById('book') as HTMLDialogElement | null;
+    document.addEventListener('click', (e) => {
+      const t = (e.target as HTMLElement).closest('[data-book]');
+      if (t && book?.showModal) { e.preventDefault(); book.showModal(); }
+      if ((e.target as HTMLElement).closest('[data-book-close]') || e.target === book) book?.close();
     });
   </script>
 </body>
@@ -131,4 +165,14 @@ const year = 2026;
   .foot__col a:hover { color: var(--text); }
   .foot__bottom { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-top: 56px; padding-top: 24px; border-top: 1px solid var(--line); color: var(--faint); font-size: 14px; }
   @media (max-width: 900px) { .foot__top { grid-template-columns: 1fr 1fr; } .foot__brand { grid-column: 1 / -1; } }
+  .book { padding: 0; border: 0; background: transparent; color: var(--text, #fff); max-width: min(520px, calc(100vw - 24px)); width: 100%; max-height: calc(100svh - 24px); overflow: auto; }
+  .book::backdrop { background: rgba(1, 6, 18, 0.72); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+  .book[open] { animation: bookIn 0.45s var(--ease); }
+  @keyframes bookIn { from { opacity: 0; transform: translateY(16px) scale(0.98); } }
+  .book__card { position: relative; padding: clamp(22px, 4vw, 34px); border-radius: 24px; border: 1px solid var(--line-2); background: linear-gradient(180deg, #0e2654, #061431); box-shadow: 0 40px 100px -30px rgba(0, 0, 0, 0.9); }
+  .book__x { position: absolute; right: 14px; top: 12px; width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--line-2); background: rgba(255, 255, 255, 0.04); color: inherit; font-size: 24px; line-height: 1; cursor: pointer; }
+  .book__title { font-size: clamp(28px, 4vw, 36px); letter-spacing: -0.035em; font-weight: 800; margin: 0 40px 6px 0; }
+  .book__sub { color: var(--muted); font-size: 15.5px; margin-bottom: 14px; }
+  .book .ghl { width: 100%; min-height: 520px; border: none; border-radius: 14px; display: block; }
+  .book__alt { margin-top: 12px; text-align: center; color: var(--muted); font-size: 15px; } .book__alt a { color: var(--cyan); font-weight: 700; }
 </style>
