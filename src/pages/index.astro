@@ -5,7 +5,6 @@ import PhoneDemo from '../components/PhoneDemo.astro';
 import Visual from '../components/Visual.astro';
 import TextCta from '../components/TextCta.astro';
 const words1 = ['Ads', 'Websites', 'AI agents', 'CRMs', 'Booking', 'SEO'];
-const tick = [{ i: '📣', t: 'Ads' }, { i: '🖥️', t: 'Websites' }, { i: '🤖', t: 'AI agents' }, { i: '⚡', t: 'Automations' }, { i: '🔎', t: 'SEO' }, { i: '📅', t: 'Online booking' }, { i: '🧩', t: 'Custom apps' }];
 const words2 = ['Automations', 'Custom apps', 'Follow-ups', 'Reviews', 'Dashboards', 'Chatbots'];
 ---
 <Base title="LeadRunner Digital | Your business, built for the digital age" description="Ads, websites, AI and automation for service businesses. Whatever your business needs online, LeadRunner builds it and runs it for you. Edmonton, Alberta." page="home">
@@ -25,11 +24,6 @@ const words2 = ['Automations', 'Custom apps', 'Follow-ups', 'Reviews', 'Dashboar
         <div class="hero__ctas">
           <a class="btn btn--primary btn--lg" href="sms:+15872074956">Text us <span class="arr" aria-hidden="true">→</span></a>
           <a class="btn btn--ghost btn--lg" href="/contact/#contact-form" data-book>Book a call</a>
-        </div>
-        <div class="hero__ticker" aria-hidden="true">
-          <div class="hero__track">
-            {[...tick, ...tick].map((t) => <span><i>{t.i}</i>{t.t}</span>)}
-          </div>
         </div>
       </div>
     </div>
@@ -161,13 +155,6 @@ const words2 = ['Automations', 'Custom apps', 'Follow-ups', 'Reviews', 'Dashboar
   .js .hero__lede, .js .hero__ctas { opacity: 0; animation: fadeUp 1s var(--ease) forwards; }
   .js .hero__lede { animation-delay: 0.45s; } .js .hero__ctas { animation-delay: 0.6s; }
   @keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: none; } }
-  .hero__ticker { display: none; margin-top: 36px; overflow: hidden; mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); }
-  .js .hero__ticker { opacity: 0; animation: fadeUp 1s var(--ease) 0.8s forwards; }
-  .hero__track { display: flex; gap: 10px; width: max-content; animation: tick 22s linear infinite; }
-  .hero__track span { display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px 10px 10px; border-radius: 999px; background: rgba(8, 26, 62, 0.7); border: 1px solid var(--line-2); font-weight: 700; font-size: 15px; white-space: nowrap; }
-  .hero__track i { font-style: normal; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: rgba(30, 155, 255, 0.2); font-size: 15px; }
-  @keyframes tick { to { transform: translateX(calc(-50% - 5px)); } }
-  @media (prefers-reduced-motion: reduce) { .hero__track { animation: none; } }
   .hero__chips { position: absolute; inset: 0; pointer-events: none; }
   .chip { position: absolute; display: flex; align-items: center; gap: 12px; padding: 12px 20px 12px 12px; border-radius: 999px; background: rgba(8, 26, 62, 0.75); border: 1px solid var(--line-2); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); box-shadow: 0 24px 60px -20px rgba(0, 0, 0, 0.6); font-size: 16px; white-space: nowrap; }
   .chip__ic { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: rgba(30, 155, 255, 0.22); color: var(--cyan); font-size: 18px; }
@@ -182,8 +169,7 @@ const words2 = ['Automations', 'Custom apps', 'Follow-ups', 'Reviews', 'Dashboar
     .hero { align-items: flex-start; padding: 108px 0 370px; min-height: auto; }
     .hero__mascot { right: auto; left: 50%; top: auto; bottom: 16px; width: min(330px, 84vw); translate: -50% 0; transform: none !important; }
     .hero__chips { display: none; }
-    .hero__ticker { display: block; }
-    .chip--a { top: auto; bottom: 230px; right: auto; left: 5%; }
+      .chip--a { top: auto; bottom: 230px; right: auto; left: 5%; }
     .chip--b { top: auto; bottom: 150px; right: 5%; }
     .chip--c { bottom: 70px; right: auto; left: 18%; }
   }
