@@ -23,7 +23,15 @@ const year = 2026;
   <link rel="icon" href="/img/mascot.png" />
   <meta property="og:title" content={title} />
   <meta property="og:description" content={description} />
-  <meta property="og:image" content="/img/hero-render.webp" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="LeadRunner Digital" />
+  <meta property="og:url" content={new URL(Astro.url.pathname, 'https://leadrunner.ca').href} />
+  <meta property="og:image" content="https://leadrunner.ca/img/og.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="LeadRunner's roadrunner mascot next to the words: Your business, built for the digital age." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://leadrunner.ca/img/og.jpg" />
 </head>
 <body class={`page-${page}`}>
   <header class="nav">
