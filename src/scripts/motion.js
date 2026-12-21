@@ -50,6 +50,30 @@ export function startMotion() {
     });
   }
 
+  /* ---------- reveals */
+  const reveal = (el) => {
+    el.classList.add('is-in');
+    el.querySelectorAll('[data-count]').forEach(countUp);
+    if (el.hasAttribute('data-count')) countUp(el);
+  };
+  const io = new IntersectionObserver(
+    (es) => es.forEach((e) => { if (e.isIntersecting) { reveal(e.target); io.unobserve(e.target); } }),
+    { rootMargin: '0px 0px -8% 0px' },
+  );
+  document.querySelectorAll('[data-reveal]').forEach((el) => io.observe(el));
+  setTimeout(() => document.querySelectorAll('[data-reveal]:not(.is-in)').forEach((el) => {
+    if (el.getBoundingClientRect().top < vh) reveal(el);
+  }), 1800);
+
+  function countUp(el) {
+    if (el.dataset.done) return; el.dataset.done = 1;
+    const to = parseFloat(el.dataset.count);
+    if (reduced) { el.textContent = to; return; }
+    const t0 = performance.now(), dur = 1600;
+    const step = (t) => { const k = easeOut(clamp((t - t0) / dur)); el.textContent = Math.round(to * k); if (k < 1) requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+  }
+
   if (reduced) return; // everything below only moves things
 
   /* ---------- parallax: [data-parallax="0.15"] drifts relative to the viewport centre */
