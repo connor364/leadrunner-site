@@ -13,12 +13,18 @@ const blocks = [
 <Base title="Services | LeadRunner Digital" description="Get found, never miss a customer, a website that sells, and custom AI and automation. LeadRunner builds it and runs it for you." page="services">
   <section class="shero">
     <div class="glow glow--blue" style="width:900px;height:700px;right:-200px;top:-200px"></div>
-    <div class="wrap">
+    <div class="wrap shero__in">
+      <div class="shero__copy">
       <h1 class="shero__title" data-reveal>What we <span class="grad">do.</span></h1>
       <p class="shero__p" data-reveal style="--i:1">Five simple things that help your business grow. Pick one, or let us run all of it.</p>
       <nav class="snav" aria-label="Services" data-reveal style="--i:2">
         {blocks.map((b) => <a href={`#${b.id}`}>{b.h} {b.g}</a>)}
       </nav>
+      </div>
+      <div class="shero__mascot" aria-hidden="true" data-reveal="scale">
+        <div class="sm__ring"></div>
+        <img src="/img/mascot-tools.webp" alt="" width="830" height="1000" data-parallax="-0.08" />
+      </div>
     </div>
   </section>
 
@@ -41,7 +47,14 @@ const blocks = [
 
 <style>
   .shero { position: relative; padding: 170px 0 60px; overflow: clip; }
-  .shero__title { font-size: clamp(64px, 11vw, 170px); line-height: 0.9; letter-spacing: -0.06em; font-weight: 800; }
+  .shero__in { display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 40px; align-items: center; }
+  .shero__mascot { position: relative; aspect-ratio: 1; width: min(480px, 100%); justify-self: center; }
+  .sm__ring { position: absolute; inset: 6%; border-radius: 50%; background: radial-gradient(circle at 50% 40%, rgba(126, 224, 247, 0.32), rgba(30, 155, 255, 0.1) 50%, transparent 70%); border: 1px solid var(--line-2); }
+  .sm__ring::after { content: ''; position: absolute; inset: -8%; border-radius: 50%; border: 1px dashed rgba(126, 224, 247, 0.3); animation: smspin 40s linear infinite; }
+  @keyframes smspin { to { transform: rotate(360deg); } }
+  .shero__mascot img { position: absolute; left: 8%; bottom: 6%; width: 80%; height: auto; mask-image: linear-gradient(to bottom, #000 72%, transparent 97%); -webkit-mask-image: linear-gradient(to bottom, #000 72%, transparent 97%); filter: drop-shadow(0 0 1.5px rgba(200, 230, 255, 0.5)) drop-shadow(0 0 50px rgba(126, 224, 247, 0.22)); }
+  @media (max-width: 900px) { .shero__in { grid-template-columns: 1fr; } .shero__mascot { max-width: 320px; margin: 10px auto 0; } }
+  .shero__title { font-size: clamp(64px, 9.5vw, 150px); line-height: 0.9; letter-spacing: -0.06em; font-weight: 800; }
   .shero__p { font-size: clamp(19px, 1.8vw, 24px); color: var(--muted); max-width: 32ch; margin: 28px 0 40px; line-height: 1.45; }
   .snav { display: flex; flex-wrap: wrap; gap: 10px; }
   .snav a { padding: 12px 20px; border-radius: 999px; border: 1px solid var(--line-2); text-decoration: none; font-weight: 700; font-size: 15px; transition: all 0.25s; background: rgba(30, 155, 255, 0.06); }
