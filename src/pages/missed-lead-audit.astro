@@ -1,0 +1,158 @@
+---
+// Missed Lead Audit: five taps, instant score. Nothing is stored or sent;
+// the only hand-off is a text the visitor chooses to send with their score in it.
+import Base from '../layouts/Base.astro';
+const questions = [
+  { key: 'calls', q: "Someone calls and you can't pick up. What happens?",
+    a: ['They get a text back within minutes', 'I call back later that day', 'It goes to voicemail'],
+    leak: 'Missed calls', fix: 'Set up a saved "Respond with Text" message on your phone, so one tap answers a call you can\'t take.' },
+  { key: 'forms', q: 'Someone fills out the form on your website. How fast do they hear back?',
+    a: ['Within 5 minutes', 'Same day', "Next day, or I'm not sure"],
+    leak: 'Slow replies to your form', fix: 'Send form alerts to your phone, not an inbox. Then fill it out yourself tonight and time the reply.' },
+  { key: 'dms', q: 'Someone messages you on Facebook or Instagram at 9pm. What happens?',
+    a: ['They get a reply right away', 'I answer the next morning', 'It can sit for days'],
+    leak: 'Messages after hours', fix: 'Turn on the free instant reply in Meta Business Suite, under Inbox, then Automations.' },
+  { key: 'quotes', q: 'You give someone a price and they go quiet. What do you do?',
+    a: ['Follow up at least twice, every time', 'Follow up once, if I remember', 'Wait for them to come back'],
+    leak: 'Quotes that go quiet', fix: 'Set two phone reminders with every quote: one for day 2 and one for day 7.' },
+  { key: 'reviews', q: 'How do you ask for Google reviews?',
+    a: ['Every customer gets asked, automatically', 'I ask when I remember', "I don't, really"],
+    leak: 'Google reviews', fix: 'Save your review link in your phone and text it to every customer the same day.' },
+];
+---
+<Base title="Free Missed Lead Audit | LeadRunner Digital" description="Five quick questions show you where your business is losing customers. Get your score and free fixes for your biggest leaks in about a minute." page="audit">
+  <section class="aud">
+    <div class="glow glow--blue" style="width:800px;height:700px;right:-260px;top:-220px"></div>
+    <div class="wrap aud__in">
+      <div class="aud__copy">
+        <h1 class="aud__h">How many customers are you <span class="grad">missing?</span></h1>
+        <p class="lede">Five questions, about a minute. You get a score out of 10 and free fixes for your biggest leaks. No email needed.</p>
+      </div>
+
+      <div class="quiz card" id="quiz">
+        <noscript><p>The audit needs JavaScript. Text us at 587-207-4956 and we'll run it with you.</p></noscript>
+        <div class="quiz__run" data-run hidden>
+          <div class="quiz__top">
+            <button type="button" class="quiz__back" data-back hidden>← Back</button>
+            <span class="quiz__n" data-n></span>
+          </div>
+          <div class="quiz__bar" aria-hidden="true"><i data-bar></i></div>
+          <h2 class="quiz__q" data-q tabindex="-1"></h2>
+          <div class="quiz__a" data-a></div>
+        </div>
+
+        <div class="quiz__res" data-res hidden>
+          <p class="res__score" data-score tabindex="-1"><b data-num></b><span>out of 10</span></p>
+          <h2 class="h3" data-verdict></h2>
+          <p class="res__sub" data-sub></p>
+          <div data-leakwrap>
+            <h3 class="res__lh">Fix these first</h3>
+            <ol class="res__leaks" data-leaks></ol>
+          </div>
+          <div class="res__cta">
+            <p data-pitch></p>
+            <a class="btn btn--primary btn--lg" data-sms href="sms:+15872074956">Text us your score <span class="arr" aria-hidden="true">→</span></a>
+            <a class="btn btn--ghost" href="/contact/#contact-form" data-book>Book a free call</a>
+            <small>On a computer? Text your score to 587-207-4956.</small>
+          </div>
+          <button type="button" class="quiz__back" data-again>Start over</button>
+        </div>
+      </div>
+    </div>
+  </section>
+  <script type="application/json" id="quiz-data" set:html={JSON.stringify(questions)}></script>
+</Base>
+
+<script>
+  type Q = { key: string; q: string; a: string[]; leak: string; fix: string };
+  const qs: Q[] = JSON.parse(document.getElementById('quiz-data')!.textContent!);
+  const root = document.getElementById('quiz')!;
+  const $ = (s: string) => root.querySelector<HTMLElement>(`[data-${s}]`)!;
+  const picks: number[] = [];
+  let i = 0;
+
+  const bands = [
+    { min: 10, h: "Nothing's getting past you.", p: 'You answer fast, follow up and ask for reviews. Few businesses do all five.' },
+    { min: 8, h: "You're in good shape.", p: "You're on top of most of it. There's a little left to tighten up." },
+    { min: 5, h: 'Some customers are slipping away.', p: "The basics are there, but people who reach you at the wrong moment may not wait." },
+    { min: 0, h: "You're likely losing customers every week.", p: "You don't see these ones, because they call the next business and never leave a trace." },
+  ];
+
+  function ask(focus = true) {
+    const q = qs[i];
+    $('run').hidden = false; $('res').hidden = true;
+    $('n').textContent = `Question ${i + 1} of ${qs.length}`;
+    $('back').hidden = i === 0;
+    $('bar').style.transform = `scaleX(${(i + 1) / qs.length})`;
+    $('q').textContent = q.q;
+    $('a').replaceChildren(...q.a.map((label, n) => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'opt'; b.textContent = label;
+      if (picks[i] === 2 - n) b.classList.add('is-on');
+      b.addEventListener('click', () => { picks[i] = 2 - n; i += 1; i < qs.length ? ask() : show(); });
+      return b;
+    }));
+    if (focus) $('q').focus({ preventScroll: true });
+  }
+
+  function show() {
+    const score = picks.reduce((a, b) => a + b, 0);
+    const band = bands.find((b) => score >= b.min)!;
+    const leaks = qs.map((q, n) => ({ ...q, s: picks[n] })).filter((l) => l.s < 2).sort((a, b) => a.s - b.s).slice(0, 3);
+    $('run').hidden = true; $('res').hidden = false;
+    $('num').textContent = String(score);
+    $('verdict').textContent = band.h;
+    $('sub').textContent = band.p;
+    $('leakwrap').hidden = leaks.length === 0;
+    $('leaks').replaceChildren(...leaks.map((l) => {
+      const li = document.createElement('li');
+      const b = document.createElement('b'); b.textContent = l.leak;
+      const p = document.createElement('p'); p.textContent = l.fix;
+      li.append(b, p); return li;
+    }));
+    $('pitch').textContent = leaks.length
+      ? "Or have us set it all up so it runs on its own. Text us your score and see how fast you hear back."
+      : "Want more customers coming in to match? Text us your score and we'll take it from there.";
+    const body = `Hi! I scored ${score}/10 on the Missed Lead Audit.` + (leaks.length ? ` My biggest leak: ${leaks[0].leak.toLowerCase()}.` : '');
+    $('sms').setAttribute('href', `sms:+15872074956?&body=${encodeURIComponent(body)}`);
+    root.scrollIntoView({ block: 'start' });
+    $('score').focus({ preventScroll: true });
+  }
+
+  $('back').addEventListener('click', () => { i -= 1; ask(); });
+  $('again').addEventListener('click', () => { picks.length = 0; i = 0; ask(); });
+  ask(false);
+</script>
+
+<style>
+  .aud { position: relative; min-height: 100svh; padding: 150px 0 100px; overflow: clip; background: radial-gradient(100% 70% at 50% 120%, #0a56b4 0%, #06306e 30%, #020a1c 70%); }
+  .aud__in { position: relative; display: grid; grid-template-columns: 0.95fr 1.05fr; gap: clamp(32px, 6vw, 88px); align-items: start; }
+  .aud__h { font-size: clamp(42px, 6vw, 88px); line-height: 0.98; letter-spacing: -0.05em; font-weight: 800; margin-bottom: 22px; }
+  .quiz { padding: clamp(22px, 3.4vw, 42px); background: linear-gradient(180deg, rgba(14, 38, 84, 0.92), rgba(6, 20, 49, 0.92)); scroll-margin-top: 84px; }
+  .quiz__top { display: flex; justify-content: space-between; align-items: center; flex-direction: row-reverse; min-height: 32px; }
+  .quiz__n { color: var(--muted); font-size: 14.5px; font-weight: 700; margin-right: auto; }
+  .quiz__back { background: none; border: 0; color: var(--cyan); font: inherit; font-size: 15px; font-weight: 700; cursor: pointer; padding: 8px 0; }
+  .quiz__bar { height: 5px; border-radius: 9px; background: rgba(126, 182, 255, 0.16); overflow: hidden; margin: 8px 0 26px; }
+  .quiz__bar i { display: block; height: 100%; background: var(--grad); transform-origin: left; transform: scaleX(0.2); transition: transform 0.45s var(--ease); }
+  .quiz__q { font-size: clamp(23px, 2.5vw, 33px); line-height: 1.18; letter-spacing: -0.03em; font-weight: 750; margin-bottom: 24px; min-height: 2.36em; }
+  .quiz__q:focus, .res__score:focus { outline: none; }
+  .quiz__a { display: grid; gap: 12px; }
+  .quiz :global(.opt) { width: 100%; min-height: 64px; text-align: left; padding: 16px 20px; border-radius: 16px; border: 1px solid var(--line-2); background: rgba(2, 10, 28, 0.5); color: var(--text); font: inherit; font-size: 17px; font-weight: 650; line-height: 1.35; cursor: pointer; transition: border-color 0.2s, background-color 0.2s, transform 0.12s; }
+  @media (hover: hover) { .quiz :global(.opt:hover) { border-color: var(--cyan); background: rgba(30, 155, 255, 0.16); } }
+  .quiz :global(.opt:active) { transform: scale(0.985); }
+  .quiz :global(.opt.is-on) { border-color: var(--cyan); background: rgba(30, 155, 255, 0.24); }
+  .res__score { display: flex; align-items: baseline; gap: 12px; margin-bottom: 10px; }
+  .res__score b { font-size: clamp(88px, 11vw, 136px); line-height: 0.85; letter-spacing: -0.06em; font-weight: 800; color: var(--cyan); }
+  .res__score span { color: var(--muted); font-weight: 700; font-size: 19px; }
+  .res__sub { color: var(--muted); margin-top: 10px; }
+  .res__lh { font-size: 19px; margin: 28px 0 4px; }
+  .res__leaks { list-style: none; margin: 0; padding: 0; }
+  .res__leaks :global(li) { padding: 15px 0; border-bottom: 1px solid var(--line); }
+  .res__leaks :global(b) { font-size: 17px; }
+  .res__leaks :global(p) { color: var(--muted); font-size: 15.5px; line-height: 1.5; margin-top: 3px; }
+  .res__cta { display: grid; gap: 12px; margin: 26px 0 14px; }
+  .res__cta p { font-weight: 650; }
+  .res__cta small { color: var(--muted); text-align: center; font-size: 14px; }
+  @media (hover: none) { .res__cta small { display: none; } }
+  @media (max-width: 900px) { .aud { padding: 92px 0 72px; } .aud__in { grid-template-columns: 1fr; gap: 26px; } .aud__h { font-size: clamp(38px, 10.5vw, 60px); margin-bottom: 14px; } }
+</style>

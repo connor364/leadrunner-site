@@ -1,0 +1,8 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "redirects": [
+    { "source": "/missed-call-text-back{/}?", "destination": "/services/#calls", "permanent": false },
+    { "source": "/:trade(renovation|electrician|electrical|excavation)-marketing{/}?", "destination": "/services/#ads", "permanent": false },
+    { "source": "/wp-content/uploads/2026/10/The-Missed-Lead-Audit.pdf", "destination": "/missed-lead-audit/", "permanent": false }
+  ]
+}

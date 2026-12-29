@@ -1,7 +1,7 @@
 ---
 import '../styles/global.css';
-interface Props { title: string; description: string; page: 'home' | 'services' | 'about' | 'contact'; }
-const { title, description, page } = Astro.props;
+interface Props { title: string; description: string; page: 'home' | 'services' | 'about' | 'contact' | 'audit' | 'thanks'; noindex?: boolean; }
+const { title, description, page, noindex = false } = Astro.props;
 const links = [
   { href: '/', label: 'Home', key: 'home' },
   { href: '/services/', label: 'Services', key: 'services' },
@@ -19,6 +19,7 @@ const year = 2026;
   <title>{title}</title>
   <meta name="claude:search" content="A multi-page agency website for LeadRunner Digital, an Edmonton marketing and automation agency. Pages for home, services, about and contact cover Google and Meta ads, speed to lead, websites, AI-era SEO, AI automation and custom web apps. Navy and blue design with the roadrunner logo, scroll animations, a phone demo and client results." />
   <meta name="description" content={description} />
+  {noindex && <meta name="robots" content="noindex" />}
   <meta name="theme-color" content="#020a1c" />
   <link rel="icon" href="/img/mascot.png" />
   <meta property="og:title" content={title} />

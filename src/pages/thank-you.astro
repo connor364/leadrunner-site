@@ -1,0 +1,21 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="Thank you | LeadRunner Digital" description="We got your message. Connor or Jared will be in touch." page="thanks" noindex>
+  <section class="ty">
+    <div class="wrap ty__in">
+      <h1 class="ty__h">Got it. <span class="grad">Thanks.</span></h1>
+      <p class="lede">Connor or Jared will text you to find a time that works. If you'd rather not wait, text us and our AI assistant will reply right away.</p>
+      <div class="ty__ctas">
+        <a class="btn btn--primary btn--lg" href="sms:+15872074956" target="_top">Text 587-207-4956 <span class="arr" aria-hidden="true">→</span></a>
+        <a class="btn btn--ghost btn--lg" href="/" target="_top">Back to the site</a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .ty { min-height: 88svh; display: grid; align-items: center; padding: 140px 0 90px; background: radial-gradient(100% 70% at 50% 120%, #0a56b4 0%, #06306e 30%, #020a1c 70%); }
+  .ty__h { font-size: clamp(56px, 9vw, 132px); line-height: 0.95; letter-spacing: -0.055em; font-weight: 800; margin-bottom: 22px; }
+  .ty__ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 34px; }
+</style>
